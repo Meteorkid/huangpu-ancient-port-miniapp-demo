@@ -1,0 +1,129 @@
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.story-tabs {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 28rpx;
+  padding-bottom: 8rpx;
+  border-bottom: 1rpx solid #dedfd7;
+}
+
+.story-tabs__item {
+  padding: 14rpx 20rpx;
+  border-radius: 10rpx 10rpx 0 0;
+  color: #718078;
+  font-size: 25rpx;
+}
+
+.story-tabs__item--active {
+  color: #a84b2b;
+  font-weight: 700;
+  background: #f6e9dc;
+}
+
+.story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.story-card {
+  width: 100%;
+  padding: 26rpx;
+  border: 1rpx solid rgba(22, 61, 61, 0.1);
+  border-radius: 20rpx;
+  text-align: left;
+  background: #fffdf8;
+  box-sizing: border-box;
+  box-shadow: 0 10rpx 24rpx rgba(32, 52, 53, 0.05);
+}
+
+.story-card__top,
+.story-reading__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.story-card__tag {
+  color: #a84b2b;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.story-card__arrow {
+  color: #7e9389;
+  font-size: 30rpx;
+}
+
+.story-card__title,
+.story-card__summary,
+.story-card__link {
+  display: block;
+}
+
+.story-card__title {
+  margin-top: 16rpx;
+  color: #173c3c;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.story-card__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 12rpx;
+  color: #6d7c77;
+  font-size: 24rpx;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.story-card__link {
+  margin-top: 18rpx;
+  color: #a84b2b;
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.story-reading {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border: 1rpx solid #e0cbbd;
+  border-radius: 20rpx;
+  background: #fff9f1;
+}
+
+.story-reading__close {
+  color: #718078;
+  font-size: 22rpx;
+}
+
+.story-reading__title {
+  display: block;
+  margin-top: 18rpx;
+  color: #173c3c;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.story-reading__body {
+  display: block;
+  margin-top: 20rpx;
+  color: #53635d;
+  font-size: 26rpx;
+  line-height: 1.8;
+}

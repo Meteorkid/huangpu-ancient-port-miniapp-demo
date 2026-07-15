@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/explore/index",
+    "pages/heritage-detail/index",
+    "pages/study/index",
+    "pages/stories/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "黄埔古港",
+    "navigationBarBackgroundColor": "#0E3A3D",
+    "backgroundColor": "#F7F3EA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7D8178",
+    "selectedColor": "#A84B2B",
+    "backgroundColor": "#FFFCF6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/explore/index",
+        "text": "游古港"
+      },
+      {
+        "pagePath": "pages/study/index",
+        "text": "研学行"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

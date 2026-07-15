@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "遗产详情",
+  "usingComponents": {
+    "language-switch": "/components/language-switch/index",
+    "route-timeline": "/components/route-timeline/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

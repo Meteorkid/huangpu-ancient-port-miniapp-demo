@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "研学行",
+  "usingComponents": {
+    "language-switch": "/components/language-switch/index",
+    "task-card": "/components/task-card/index"
+  }
+}

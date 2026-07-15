@@ -1,0 +1,37 @@
+<view class="page-shell stories-page">
+  <view class="page-head">
+    <view>
+      <text class="page-eyebrow">{{labels.eyebrow}}</text>
+      <text class="page-title">{{labels.title}}</text>
+    </view>
+    <language-switch language="{{language}}" bind:change="onLanguageChange" />
+  </view>
+  <text class="page-subtitle">{{labels.subtitle}}</text>
+
+  <view class="story-tabs">
+    <button class="story-tabs__item {{activeType === 'story' ? 'story-tabs__item--active' : ''}}" data-type="story" bindtap="selectType">{{labels.story}}</button>
+    <button class="story-tabs__item {{activeType === 'activity' ? 'story-tabs__item--active' : ''}}" data-type="activity" bindtap="selectType">{{labels.activity}}</button>
+  </view>
+
+  <view wx:if="{{items.length}}" class="story-list">
+    <button wx:for="{{items}}" wx:key="id" class="story-card" data-id="{{item.id}}" bindtap="openItem">
+      <view class="story-card__top">
+        <text class="story-card__tag">{{item.tag}}</text>
+        <text class="story-card__arrow">↗</text>
+      </view>
+      <text class="story-card__title">{{item.title}}</text>
+      <text class="story-card__summary">{{item.summary}}</text>
+      <text class="story-card__link">{{labels.read}} →</text>
+    </button>
+  </view>
+  <empty-state wx:else title="{{labels.emptyTitle}}" description="{{labels.emptyDescription}}" />
+
+  <view wx:if="{{selectedItem}}" class="story-reading">
+    <view class="story-reading__head">
+      <text class="story-card__tag">{{selectedItem.tag}}</text>
+      <button class="story-reading__close" bindtap="closeItem">{{labels.close}} ×</button>
+    </view>
+    <text class="story-reading__title">{{selectedItem.title}}</text>
+    <text class="story-reading__body">{{selectedItem.body}}</text>
+  </view>
+</view>

@@ -1,0 +1,61 @@
+<view class="page-shell detail-page">
+  <block wx:if="{{heritage}}">
+    <view class="detail-media">
+      <image wx:if="{{heritage.imageUrl}}" class="media-image" src="{{heritage.imageUrl}}" mode="aspectFill" />
+      <view wx:else class="detail-media__placeholder media-placeholder detail-media__{{heritage.tone}}">
+        <text class="media-mark">图片待补充</text>
+      </view>
+      <view class="detail-media__topbar">
+        <view class="detail-media__category">{{heritage.categoryLabel}}</view>
+        <language-switch language="{{language}}" bind:change="onLanguageChange" />
+      </view>
+    </view>
+
+    <view class="detail-main">
+      <view class="detail-title-row">
+        <view>
+          <text class="page-eyebrow">{{labels.category}}</text>
+          <text class="detail-title">{{heritage.title}}</text>
+        </view>
+        <button class="favorite-button {{isFavorite ? 'favorite-button--active' : ''}}" bindtap="toggleFavorite">
+          <text>{{isFavorite ? '♥' : '♡'}}</text>
+          <text>{{isFavorite ? labels.favorited : labels.favorite}}</text>
+        </button>
+      </view>
+      <text class="detail-summary">{{heritage.summary}}</text>
+
+      <view class="detail-meta">
+        <view class="meta-line">
+          <text class="meta-icon">◈</text>
+          <view><text class="detail-meta__label">{{labels.level}}</text><text>{{heritage.heritageLevel}}</text></view>
+        </view>
+        <view class="meta-line">
+          <text class="meta-icon">⌖</text>
+          <view><text class="detail-meta__label">{{labels.address}}</text><text>{{heritage.address}}</text></view>
+        </view>
+      </view>
+
+      <view class="detail-story">
+        <text class="detail-section-title">{{labels.story}}</text>
+        <text wx:for="{{heritage.story}}" wx:key="index" class="detail-paragraph">{{item}}</text>
+      </view>
+
+      <view class="status-note">
+        <view class="status-dot"></view>
+        <text>{{labels.pending}}</text>
+      </view>
+
+      <view wx:if="{{routes.length}}" class="detail-routes">
+        <text class="detail-section-title">{{labels.relatedRoute}}</text>
+        <route-timeline wx:for="{{routes}}" wx:key="id" route="{{item}}" />
+      </view>
+    </view>
+  </block>
+  <empty-state
+    wx:else
+    title="{{labels.missingTitle}}"
+    description="{{labels.missingDescription}}"
+    action-text="{{labels.back}}"
+    bind:action="backToExplore"
+  />
+</view>

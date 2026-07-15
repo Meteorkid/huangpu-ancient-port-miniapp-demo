@@ -1,0 +1,106 @@
+.route-timeline {
+  padding: 26rpx;
+  border: 1rpx solid rgba(22, 61, 61, 0.1);
+  border-radius: 22rpx;
+  background: #fffdf8;
+  box-shadow: 0 10rpx 24rpx rgba(32, 52, 53, 0.05);
+}
+
+.route-timeline__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.route-timeline__title,
+.route-timeline__summary,
+.route-timeline__step-title,
+.route-timeline__step-description {
+  display: block;
+}
+
+.route-timeline__title {
+  color: #173c3c;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 31rpx;
+  font-weight: 700;
+}
+
+.route-timeline__summary {
+  margin-top: 10rpx;
+  color: #72807a;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.route-timeline__duration {
+  flex: 0 0 auto;
+  padding: 8rpx 12rpx;
+  border-radius: 8rpx;
+  color: #8a5a2f;
+  font-size: 20rpx;
+  background: #f6ead5;
+}
+
+.route-timeline__steps {
+  margin-top: 26rpx;
+}
+
+.route-timeline__step {
+  display: flex;
+  align-items: flex-start;
+  min-height: 86rpx;
+}
+
+.route-timeline__rail {
+  display: flex;
+  flex: 0 0 46rpx;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.route-timeline__index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  color: #fffdf8;
+  font-size: 20rpx;
+  background: #0e3a3d;
+}
+
+.route-timeline__line {
+  width: 2rpx;
+  flex: 1;
+  margin: 7rpx 0;
+  background: #cbd8ce;
+}
+
+.route-timeline__content {
+  flex: 1;
+  padding: 2rpx 8rpx 18rpx 0;
+}
+
+.route-timeline__step-title {
+  color: #274343;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.route-timeline__step-description {
+  margin-top: 6rpx;
+  color: #77847e;
+  font-size: 22rpx;
+  line-height: 1.45;
+}
+
+.route-timeline__arrow {
+  padding: 0 0 0 12rpx;
+  color: #a84b2b;
+  font-size: 36rpx;
+  line-height: 34rpx;
+}

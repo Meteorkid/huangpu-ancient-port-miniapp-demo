@@ -1,0 +1,25 @@
+<view class="page-shell study-page" wx:if="{{studyPage}}">
+  <view class="page-head">
+    <view>
+      <text class="page-eyebrow">{{studyPage.eyebrow}}</text>
+      <text class="page-title">{{studyPage.title}}</text>
+    </view>
+    <language-switch language="{{language}}" bind:change="onLanguageChange" />
+  </view>
+  <text class="page-subtitle">{{studyPage.subtitle}}</text>
+
+  <view class="progress-card">
+    <view class="progress-card__seal">学</view>
+    <view>
+      <text class="progress-card__label">{{language === 'en' ? 'YOUR FIELD NOTES' : '你的田野记录'}}</text>
+      <text class="progress-card__value">{{studyPage.progress}}</text>
+    </view>
+  </view>
+
+  <view class="study-tip">
+    <text>◎</text>
+    <text>{{language === 'en' ? 'No check-in is collected. Tasks are saved only on this device.' : '不收集打卡信息，任务状态仅保存在当前设备。'}}</text>
+  </view>
+
+  <task-card wx:for="{{studyPage.tasks}}" wx:key="id" task="{{item}}" bind:toggle="onToggleTask" />
+</view>

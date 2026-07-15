@@ -1,0 +1,57 @@
+<view class="page-shell home-page">
+  <view class="hero" wx:if="{{hero}}">
+    <view class="hero__glow hero__glow--one"></view>
+    <view class="hero__glow hero__glow--two"></view>
+    <view class="hero__nav">
+      <text class="hero__brand">黄埔古港</text>
+      <language-switch language="{{language}}" bind:change="onLanguageChange" />
+    </view>
+    <view class="hero__content">
+      <text class="hero__eyebrow">{{hero.eyebrow}}</text>
+      <text class="hero__title">{{hero.title}}</text>
+      <text class="hero__subtitle">{{hero.subtitle}}</text>
+    </view>
+    <view class="hero__waterline">
+      <view></view><view></view><view></view>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <button
+      wx:for="{{quickActions}}"
+      wx:key="id"
+      class="quick-action"
+      data-action="{{item.id}}"
+      bindtap="onQuickAction"
+    >
+      <text class="quick-action__symbol">{{item.symbol}}</text>
+      <view class="quick-action__text">
+        <text class="quick-action__label">{{item.label}}</text>
+        <text class="quick-action__description">{{item.description}}</text>
+      </view>
+      <text class="quick-action__arrow">›</text>
+    </button>
+  </view>
+
+  <view class="home-section">
+    <section-header
+      title="{{featuredTitle}}"
+      subtitle="{{featuredSubtitle}}"
+      action-text="{{language === 'en' ? 'Explore' : '查看导览'}}"
+      bind:action="openExplore"
+    />
+    <view class="featured-list">
+      <heritage-card wx:for="{{featured}}" wx:key="id" item="{{item}}" />
+    </view>
+  </view>
+
+  <view class="home-section" wx:if="{{route}}">
+    <section-header title="{{language === 'en' ? 'A suggested walk' : '推荐走法'}}" />
+    <route-timeline route="{{route}}" />
+  </view>
+
+  <view class="status-note">
+    <view class="status-dot"></view>
+    <text>{{notice}}</text>
+  </view>
+</view>

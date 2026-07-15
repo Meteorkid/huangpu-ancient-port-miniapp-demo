@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "游古港",
+  "usingComponents": {
+    "language-switch": "/components/language-switch/index",
+    "heritage-card": "/components/heritage-card/index",
+    "route-timeline": "/components/route-timeline/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

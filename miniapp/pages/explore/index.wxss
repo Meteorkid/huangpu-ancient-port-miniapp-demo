@@ -1,0 +1,37 @@
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.chip-scroll {
+  margin: 26rpx -28rpx 0;
+  padding: 0 28rpx;
+  box-sizing: border-box;
+}
+
+.heritage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.route-section {
+  margin-top: 46rpx;
+}
+
+.route-section__title {
+  display: block;
+  margin-bottom: 20rpx;
+  color: #163d3d;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+route-timeline + route-timeline {
+  display: block;
+  margin-top: 18rpx;
+}

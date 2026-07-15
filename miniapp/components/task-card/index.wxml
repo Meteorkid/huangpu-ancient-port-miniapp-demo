@@ -1,0 +1,24 @@
+<view class="task-card {{task.completed ? 'task-card--completed' : ''}}">
+  <view class="task-card__top">
+    <view class="task-card__title-wrap">
+      <text class="task-card__index">TASK</text>
+      <text class="task-card__title">{{task.title}}</text>
+    </view>
+    <text class="task-card__duration">{{task.duration}}</text>
+  </view>
+  <text class="task-card__description">{{task.description}}</text>
+  <view class="task-card__steps">
+    <view wx:for="{{task.steps}}" wx:key="index" class="task-card__step">
+      <text class="task-card__step-dot">·</text>
+      <text>{{item}}</text>
+    </view>
+  </view>
+  <view class="task-card__extension">
+    <text class="task-card__extension-label">+</text>
+    <text>{{task.extension}}</text>
+  </view>
+  <view class="task-card__actions">
+    <button class="task-card__location" bindtap="openLocation">查看点位 →</button>
+    <button class="task-card__complete" bindtap="toggleTask">{{task.statusText}}</button>
+  </view>
+</view>

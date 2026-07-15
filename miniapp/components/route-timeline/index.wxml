@@ -1,0 +1,28 @@
+<view class="route-timeline">
+  <view class="route-timeline__head">
+    <view>
+      <text class="route-timeline__title">{{route.title}}</text>
+      <text class="route-timeline__summary">{{route.summary}}</text>
+    </view>
+    <text class="route-timeline__duration">{{route.duration}}</text>
+  </view>
+  <view class="route-timeline__steps">
+    <view
+      wx:for="{{route.steps}}"
+      wx:key="index"
+      class="route-timeline__step"
+      data-heritage-id="{{item.heritageId}}"
+      bindtap="openStep"
+    >
+      <view class="route-timeline__rail">
+        <text class="route-timeline__index">{{item.index}}</text>
+        <view wx:if="{{index !== route.steps.length - 1}}" class="route-timeline__line"></view>
+      </view>
+      <view class="route-timeline__content">
+        <text class="route-timeline__step-title">{{item.title}}</text>
+        <text class="route-timeline__step-description">{{item.description}}</text>
+      </view>
+      <text wx:if="{{item.heritageId}}" class="route-timeline__arrow">›</text>
+    </view>
+  </view>
+</view>

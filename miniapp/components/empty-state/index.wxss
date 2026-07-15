@@ -1,0 +1,47 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64rpx 36rpx;
+  border: 1rpx dashed #c6d0c4;
+  border-radius: 22rpx;
+  text-align: center;
+  background: rgba(255, 253, 248, 0.7);
+}
+
+.empty-state__seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70rpx;
+  height: 70rpx;
+  border: 2rpx solid #a84b2b;
+  border-radius: 8rpx;
+  color: #a84b2b;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 36rpx;
+}
+
+.empty-state__title {
+  margin-top: 20rpx;
+  color: #284444;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.empty-state__description {
+  margin-top: 10rpx;
+  color: #77847e;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.empty-state__action {
+  margin-top: 24rpx;
+  padding: 13rpx 22rpx;
+  border-radius: 10rpx;
+  color: #fffdf8;
+  font-size: 23rpx;
+  background: #0e3a3d;
+}

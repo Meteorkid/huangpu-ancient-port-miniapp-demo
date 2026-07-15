@@ -1,0 +1,43 @@
+<view class="page-shell profile-page">
+  <view class="page-head">
+    <view>
+      <text class="page-eyebrow">{{labels.eyebrow}}</text>
+      <text class="page-title">{{labels.title}}</text>
+    </view>
+    <language-switch language="{{language}}" bind:change="onLanguageChange" />
+  </view>
+  <text class="page-subtitle">{{labels.subtitle}}</text>
+
+  <view class="profile-section">
+    <text class="profile-section__title">{{labels.favorites}}</text>
+    <view wx:if="{{favoriteItems.length}}" class="profile-heritage-list">
+      <heritage-card wx:for="{{favoriteItems}}" wx:key="id" item="{{item}}" />
+    </view>
+    <empty-state
+      wx:else
+      title="{{labels.noFavoritesTitle}}"
+      description="{{labels.noFavoritesDescription}}"
+      action-text="{{labels.explore}}"
+      bind:action="goExplore"
+    />
+  </view>
+
+  <view class="profile-section">
+    <text class="profile-section__title">{{labels.tasks}}</text>
+    <view wx:if="{{completedTasks.length}}" class="completed-list">
+      <view wx:for="{{completedTasks}}" wx:key="id" class="completed-item">
+        <text class="completed-item__check">✓</text>
+        <view><text class="completed-item__title">{{item.title}}</text><text class="completed-item__description">{{item.description}}</text></view>
+      </view>
+    </view>
+    <empty-state
+      wx:else
+      title="{{labels.noTasksTitle}}"
+      description="{{labels.noTasksDescription}}"
+      action-text="{{labels.study}}"
+      bind:action="goStudy"
+    />
+  </view>
+
+  <button class="clear-button" bindtap="clearDemoState">{{labels.clear}}</button>
+</view>

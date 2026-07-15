@@ -1,0 +1,36 @@
+<view class="page-shell explore-page">
+  <view class="page-head">
+    <view>
+      <text class="page-eyebrow">EXPLORE THE PORT</text>
+      <text class="page-title">{{pageTitle}}</text>
+    </view>
+    <language-switch language="{{language}}" bind:change="onLanguageChange" />
+  </view>
+  <text class="page-subtitle">{{pageSubtitle}}</text>
+
+  <scroll-view class="chip-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="chip-row">
+      <button
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="filter-chip {{activeCategory === item.id ? 'filter-chip--active' : ''}}"
+        data-category="{{item.id}}"
+        bindtap="selectCategory"
+      >{{item.label}}</button>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{heritageList.length}}" class="heritage-list">
+    <heritage-card wx:for="{{heritageList}}" wx:key="id" item="{{item}}" />
+  </view>
+  <empty-state
+    wx:else
+    title="{{language === 'en' ? 'Content is being prepared' : '内容正在整理'}}"
+    description="{{language === 'en' ? 'Try another category or return later.' : '可尝试切换分类，或稍后再来查看。'}}"
+  />
+
+  <view class="route-section">
+    <text class="route-section__title">{{routeTitle}}</text>
+    <route-timeline wx:for="{{routes}}" wx:key="id" route="{{item}}" />
+  </view>
+</view>

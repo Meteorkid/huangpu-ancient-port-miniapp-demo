@@ -1,0 +1,82 @@
+.heritage-card {
+  overflow: hidden;
+  border: 1rpx solid rgba(22, 61, 61, 0.09);
+  border-radius: 22rpx;
+  background: #fffdf8;
+  box-shadow: 0 10rpx 24rpx rgba(32, 52, 53, 0.05);
+}
+
+.heritage-card__media {
+  height: 206rpx;
+  border-radius: 0;
+}
+
+.heritage-card__media--sand {
+  background: linear-gradient(145deg, #e5d4af, #b88a5a 52%, #526c64);
+}
+
+.heritage-card__media--brick,
+.heritage-card__media--terracotta {
+  background: linear-gradient(145deg, #e5c0a3, #ad6447 56%, #56473f);
+}
+
+.heritage-card__media--jade {
+  background: linear-gradient(145deg, #bbd4c0, #6f9e83 55%, #265c57);
+}
+
+.heritage-card__media--amber {
+  background: linear-gradient(145deg, #efce87, #bd7d39 56%, #604431);
+}
+
+.heritage-card__media--navy {
+  background: linear-gradient(145deg, #a5c2cd, #3b7782 56%, #153f4c);
+}
+
+.heritage-card__body {
+  padding: 22rpx 24rpx 20rpx;
+}
+
+.heritage-card__category {
+  display: block;
+  margin-bottom: 8rpx;
+  color: #a84b2b;
+  font-size: 21rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.heritage-card__title {
+  display: block;
+  color: #173c3c;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.heritage-card__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 12rpx;
+  color: #6d7c77;
+  font-size: 24rpx;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.heritage-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-top: 20rpx;
+  color: #8b958d;
+  font-size: 20rpx;
+}
+
+.heritage-card__arrow {
+  flex: 0 0 auto;
+  color: #a84b2b;
+  font-size: 28rpx;
+}

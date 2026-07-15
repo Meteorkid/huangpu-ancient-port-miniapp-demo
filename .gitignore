@@ -1,0 +1,8 @@
+# 本机与开发者工具私有配置
+.DS_Store
+project.private.config.json
+**/project.private.config.json
+
+# JavaScript 依赖与测试产物
+node_modules/
+coverage/

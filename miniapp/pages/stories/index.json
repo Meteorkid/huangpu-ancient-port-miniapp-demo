@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "故事与活动",
+  "usingComponents": {
+    "language-switch": "/components/language-switch/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

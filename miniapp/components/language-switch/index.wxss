@@ -1,0 +1,21 @@
+.language-switch {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1rpx solid rgba(14, 58, 61, 0.18);
+  border-radius: 999rpx;
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.language-switch__item {
+  min-width: 58rpx;
+  height: 52rpx;
+  padding: 0 14rpx;
+  color: #65746f;
+  font-size: 22rpx;
+  line-height: 52rpx;
+}
+
+.language-switch__item--active {
+  color: #fffdf8;
+  background: #0e3a3d;
+}

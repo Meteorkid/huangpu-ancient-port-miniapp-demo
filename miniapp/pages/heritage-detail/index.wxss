@@ -1,0 +1,149 @@
+.detail-page {
+  padding: 0 0 52rpx;
+}
+
+.detail-media {
+  position: relative;
+  height: 420rpx;
+}
+
+.detail-media__placeholder {
+  height: 100%;
+  border-radius: 0;
+}
+
+.detail-media__sand {
+  background: linear-gradient(145deg, #e5d4af, #b88a5a 52%, #526c64);
+}
+
+.detail-media__brick,
+.detail-media__terracotta {
+  background: linear-gradient(145deg, #e5c0a3, #ad6447 56%, #56473f);
+}
+
+.detail-media__jade {
+  background: linear-gradient(145deg, #bbd4c0, #6f9e83 55%, #265c57);
+}
+
+.detail-media__amber {
+  background: linear-gradient(145deg, #efce87, #bd7d39 56%, #604431);
+}
+
+.detail-media__navy {
+  background: linear-gradient(145deg, #a5c2cd, #3b7782 56%, #153f4c);
+}
+
+.detail-media__topbar {
+  position: absolute;
+  top: 30rpx;
+  right: 28rpx;
+  left: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detail-media__category {
+  padding: 12rpx 18rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.38);
+  border-radius: 99rpx;
+  color: #fffdf8;
+  font-size: 22rpx;
+  background: rgba(14, 58, 61, 0.38);
+  backdrop-filter: blur(12rpx);
+}
+
+.detail-main {
+  position: relative;
+  margin-top: -32rpx;
+  padding: 34rpx 28rpx 0;
+  border-radius: 28rpx 28rpx 0 0;
+  background: #f7f3ea;
+}
+
+.detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.detail-title {
+  display: block;
+  margin-top: 9rpx;
+  color: #163d3d;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 48rpx;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.favorite-button {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7rpx;
+  margin-top: 8rpx;
+  padding: 14rpx 16rpx;
+  border: 1rpx solid #ccd4ca;
+  border-radius: 10rpx;
+  color: #60706a;
+  font-size: 22rpx;
+  background: #fffdf8;
+}
+
+.favorite-button--active {
+  border-color: #bd6948;
+  color: #a84b2b;
+  background: #fbefe8;
+}
+
+.detail-summary {
+  display: block;
+  margin-top: 18rpx;
+  color: #687873;
+  font-size: 27rpx;
+  line-height: 1.65;
+}
+
+.detail-meta {
+  margin-top: 22rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 16rpx;
+  background: #fffdf8;
+}
+
+.detail-meta__label {
+  display: block;
+  margin-bottom: 2rpx;
+  color: #a84b2b;
+  font-size: 18rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.detail-story,
+.detail-routes {
+  margin-top: 42rpx;
+}
+
+.detail-section-title {
+  display: block;
+  color: #173c3c;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.detail-paragraph {
+  display: block;
+  margin-top: 18rpx;
+  color: #53635d;
+  font-size: 27rpx;
+  line-height: 1.85;
+}
+
+route-timeline {
+  display: block;
+  margin-top: 18rpx;
+}

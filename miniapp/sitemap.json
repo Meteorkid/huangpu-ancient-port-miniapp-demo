@@ -1,0 +1,9 @@
+{
+  "desc": "黄埔古港小程序 Demo",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}
