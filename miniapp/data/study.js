@@ -13,6 +13,14 @@ const studyTasks = [
       zh: '15 分钟',
       en: '15 min'
     },
+    audience: {
+      zh: '留学生 / 高年级学生',
+      en: 'International / senior learners'
+    },
+    difficulty: {
+      zh: '进阶理解',
+      en: 'Intermediate'
+    },
     locationId: 'yuehai-customs',
     steps: [
       {
@@ -43,6 +51,14 @@ const studyTasks = [
       zh: '25 分钟',
       en: '25 min'
     },
+    audience: {
+      zh: '中小学生 / 普通游客',
+      en: 'K-12 learners / visitors'
+    },
+    difficulty: {
+      zh: '观察入门',
+      en: 'Starter'
+    },
     locationId: 'huangpu-street',
     steps: [
       {
@@ -72,6 +88,14 @@ const studyTasks = [
     duration: {
       zh: '10 分钟',
       en: '10 min'
+    },
+    audience: {
+      zh: '中外学生结对',
+      en: 'Chinese-international pairs'
+    },
+    difficulty: {
+      zh: '表达挑战',
+      en: 'Speaking challenge'
     },
     locationId: 'ancient-wharf',
     steps: [

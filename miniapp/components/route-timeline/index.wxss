@@ -47,10 +47,39 @@
   margin-top: 26rpx;
 }
 
+.route-timeline__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 20rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 13rpx;
+  color: #fffdf8;
+  font-size: 23rpx;
+  font-weight: 600;
+  background: #0e3a3d;
+  transform: scale(1);
+  transition: background-color 180ms ease, transform 100ms ease;
+}
+
+.route-timeline__action--pressed {
+  background: #1b5355;
+  transform: scale(0.985);
+}
+
 .route-timeline__step {
   display: flex;
   align-items: flex-start;
   min-height: 86rpx;
+  border-radius: 12rpx;
+  transform: scale(1);
+  transition: background-color 160ms ease, transform 100ms ease;
+}
+
+.route-timeline__step--pressed {
+  background: #f4f1e9;
+  transform: scale(0.99);
 }
 
 .route-timeline__rail {

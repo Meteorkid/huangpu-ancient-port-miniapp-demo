@@ -1,0 +1,153 @@
+<view class="page-shell landmark-page {{reducedMotion ? 'page-shell--static landmark-page--static' : ''}}">
+  <block wx:if="{{place && landmarkGuide}}">
+    <view class="landmark-head">
+      <view class="landmark-head__copy">
+        <text class="page-eyebrow">{{labels.eyebrow}}</text>
+        <text class="page-title">{{place.title}}</text>
+      </view>
+      <language-switch language="{{language}}" bind:change="onLanguageChange" />
+    </view>
+    <text class="page-subtitle">{{labels.intro}}</text>
+
+    <view class="privacy-card">
+      <text class="privacy-card__mark">◎</text>
+      <view>
+        <text class="privacy-card__title">{{labels.privacyTitle}}</text>
+        <text class="privacy-card__description">{{labels.privacyDescription}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{model}}" class="model-card">
+      <view class="model-card__head">
+        <view>
+          <text class="section-kicker">{{labels.modelTitle}}</text>
+          <text class="section-title">{{model.title}}</text>
+        </view>
+        <text class="model-status">{{labels.modelPreparing}}</text>
+      </view>
+      <text class="model-card__description">{{labels.modelPreparingDescription}}</text>
+      <view class="model-facts">
+        <view class="model-fact">
+          <text class="model-fact__label">{{labels.modelAccuracy}}</text>
+          <text class="model-fact__value">{{model.accuracyStatement}}</text>
+        </view>
+        <view class="model-fact">
+          <text class="model-fact__label">{{labels.modelBudget}}</text>
+          <text class="model-fact__value">{{labels.modelBudgetValue}}</text>
+        </view>
+      </view>
+      <text class="hotspot-title">{{labels.hotspotTitle}}</text>
+      <scroll-view class="hotspot-scroll" scroll-x show-scrollbar="false">
+        <view class="hotspot-row">
+          <view wx:for="{{model.hotspots}}" wx:key="id" class="hotspot-card">
+            <text class="hotspot-card__index">0{{index + 1}}</text>
+            <text class="hotspot-card__title">{{item.title}}</text>
+            <text class="hotspot-card__prompt">{{item.prompt}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="compass-card compass-card--{{navigation.tone}}">
+      <view class="compass-card__head">
+        <view>
+          <text class="section-kicker">{{labels.compassTitle}}</text>
+          <text class="compass-status-title">{{navigation.title}}</text>
+        </view>
+        <text class="compass-status-dot"></text>
+      </view>
+      <text class="compass-status-description">{{navigation.description}}</text>
+
+      <view class="compass-stage">
+        <view class="compass-dial" style="transform: rotate({{navigation.dialRotation}}deg);">
+          <text class="compass-point compass-point--north">N</text>
+          <text class="compass-point compass-point--east">E</text>
+          <text class="compass-point compass-point--south">S</text>
+          <text class="compass-point compass-point--west">W</text>
+          <view class="compass-ring compass-ring--outer"></view>
+          <view class="compass-ring compass-ring--inner"></view>
+          <view class="compass-north-needle"></view>
+        </view>
+        <view
+          wx:if="{{navigation.showDirection}}"
+          class="target-sector"
+          style="transform: rotate({{navigation.arrowRotation}}deg);"
+        >
+          <view class="target-sector__cone"></view>
+          <view class="target-sector__tip"></view>
+        </view>
+        <view class="compass-centre"><text>港</text></view>
+      </view>
+
+      <view class="compass-metrics">
+        <view class="compass-metric">
+          <text class="compass-metric__label">{{labels.locationLabel}}</text>
+          <text class="compass-metric__value">{{navigation.distanceText}}</text>
+        </view>
+        <view class="compass-metric">
+          <text class="compass-metric__label">{{labels.headingLabel}}</text>
+          <text class="compass-metric__value">{{navigation.headingText}}</text>
+        </view>
+        <view class="compass-metric compass-metric--wide">
+          <text class="compass-metric__label">{{labels.directionLabel}}</text>
+          <text class="compass-metric__value">{{navigation.directionText}}</text>
+        </view>
+      </view>
+
+      <view class="compass-actions">
+        <button
+          wx:if="{{destination.navigationReady && phase !== 'loading' && phase !== 'active'}}"
+          class="primary-action"
+          hover-class="action--pressed"
+          bindtap="startNavigation"
+        >{{phase === 'idle' ? labels.start : labels.restart}}</button>
+        <button
+          wx:if="{{destination.navigationReady && phase === 'active'}}"
+          class="primary-action"
+          hover-class="action--pressed"
+          bindtap="startNavigation"
+        >{{labels.restart}}</button>
+        <button
+          wx:if="{{destination.navigationReady && (phase === 'loading' || phase === 'active')}}"
+          class="secondary-action"
+          hover-class="action--pressed"
+          bindtap="stopNavigation"
+        >{{labels.stop}}</button>
+        <button
+          wx:if="{{navigation.showSettings}}"
+          class="secondary-action"
+          hover-class="action--pressed"
+          bindtap="openSettings"
+        >{{labels.openSettings}}</button>
+      </view>
+    </view>
+
+    <view class="landmark-card">
+      <text class="section-kicker">{{labels.landmarkTitle}}</text>
+      <text class="landmark-card__text">{{landmarkGuide.landmarkHint}}</text>
+      <view class="arrival-check">
+        <text class="arrival-check__label">{{labels.arrivalTitle}}</text>
+        <text class="arrival-check__text">{{landmarkGuide.arrivalHint}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{routeContext.connected}}" class="route-confirm-card">
+      <text wx:if="{{routeContext.reached}}" class="route-confirm-card__done">✓ {{labels.routeArrived}}</text>
+      <button
+        wx:else
+        class="route-confirm-button {{routeContext.confirmable ? '' : 'route-confirm-button--disabled'}}"
+        hover-class="{{routeContext.confirmable ? 'action--pressed' : ''}}"
+        bindtap="confirmArrival"
+      >{{routeContext.confirmable ? labels.routeConfirm : labels.routeConfirmUnavailable}}</button>
+    </view>
+  </block>
+
+  <empty-state
+    wx:else
+    title="{{labels.missingTitle}}"
+    description="{{labels.missingDescription}}"
+    action-text="{{labels.back}}"
+    seal-text="NAV"
+    bind:action="backToExplore"
+  />
+</view>

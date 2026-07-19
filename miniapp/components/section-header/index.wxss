@@ -31,4 +31,11 @@
   color: #a84b2b;
   font-size: 23rpx;
   font-weight: 600;
+  transform: scale(1);
+  transition: color 160ms ease, transform 100ms ease;
+}
+
+.section-header__action--pressed {
+  color: #c36a47;
+  transform: scale(0.96);
 }

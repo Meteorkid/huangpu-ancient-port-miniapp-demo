@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "audience-switch": "/components/audience-switch/index",
+    "language-switch": "/components/language-switch/index"
+  },
+  "navigationBarTitleText": "智慧导览"
+}

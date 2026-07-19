@@ -44,4 +44,11 @@
   color: #fffdf8;
   font-size: 23rpx;
   background: #0e3a3d;
+  transform: scale(1);
+  transition: background-color 180ms ease, transform 100ms ease;
+}
+
+.empty-state__action--pressed {
+  background: #28585a;
+  transform: scale(0.97);
 }

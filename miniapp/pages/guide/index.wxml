@@ -1,0 +1,200 @@
+<view class="page-shell guide-page {{reducedMotion ? 'page-shell--static' : ''}}">
+  <view class="page-head">
+    <view class="page-head__copy">
+      <text class="page-eyebrow">{{labels.eyebrow}}</text>
+      <text class="page-title">{{labels.title}}</text>
+    </view>
+    <language-switch language="{{language}}" bind:change="onLanguageChange" />
+  </view>
+  <text class="page-subtitle">{{labels.subtitle}}</text>
+
+  <view class="guide-orbit {{guideState !== 'idle' ? 'guide-orbit--compact' : ''}}" aria-hidden="true">
+    <view class="guide-orbit__ring guide-orbit__ring--outer"></view>
+    <view class="guide-orbit__ring guide-orbit__ring--inner"></view>
+    <view class="guide-orbit__core">✦</view>
+    <text class="guide-orbit__label">HUANGPU · SOURCE FIRST</text>
+  </view>
+
+  <view class="trust-card">
+    <view class="trust-card__meta-row">
+      <text class="trust-card__eyebrow">{{labels.statusLabel}}</text>
+      <text class="trust-card__count">{{questionCountLabel}}</text>
+    </view>
+    <view class="trust-card__title-row">
+      <view class="trust-card__signal"></view>
+      <text class="trust-card__title">{{labels.statusTitle}}</text>
+    </view>
+    <text class="trust-card__description">{{labels.statusDescription}}</text>
+  </view>
+
+  <view class="guide-composer">
+    <view class="guide-composer__head">
+      <view>
+        <text class="guide-composer__eyebrow">ASK · CHECK · EXPLORE</text>
+        <text class="guide-composer__title">{{labels.composerTitle}}</text>
+      </view>
+      <text class="guide-composer__counter">{{questionLength}} / {{maxQuestionLength}}</text>
+    </view>
+    <textarea
+      class="guide-composer__input"
+      value="{{question}}"
+      maxlength="{{maxQuestionLength}}"
+      cursor-spacing="24"
+      disabled="{{guideState === 'loading'}}"
+      placeholder="{{labels.composerPlaceholder}}"
+      aria-label="{{labels.inputAriaLabel}}"
+      bindinput="onQuestionInput"
+    ></textarea>
+    <text wx:if="{{questionError}}" class="guide-composer__error" aria-role="alert">{{questionError}}</text>
+    <view class="guide-composer__actions">
+      <text class="guide-composer__privacy">{{labels.composerStatus}}</text>
+      <button
+        class="guide-composer__send"
+        disabled="{{!canSubmit || guideState === 'loading'}}"
+        aria-label="{{labels.send}}"
+        hover-class="guide-composer__send--pressed"
+        bindtap="submitQuestion"
+      >
+        <text>{{guideState === 'loading' ? '···' : labels.send}}</text>
+        <text class="guide-composer__send-arrow">↗</text>
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{guideState === 'loading'}}" class="guide-result guide-result--loading" aria-live="polite">
+    <view class="guide-loading__mark" aria-hidden="true">
+      <view class="guide-loading__dot"></view>
+      <view class="guide-loading__dot"></view>
+      <view class="guide-loading__dot"></view>
+    </view>
+    <view class="guide-loading__copy">
+      <text class="guide-loading__title">{{labels.loadingTitle}}</text>
+      <text class="guide-loading__description">{{labels.loadingDescription}}</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{guideState === 'error'}}" class="guide-result guide-result--error" aria-role="alert">
+    <text class="guide-result__eyebrow">OFFLINE BOUNDARY</text>
+    <text class="guide-result__title">{{labels.errorTitle}}</text>
+    <text class="guide-result__answer">{{labels.errorDescription}}</text>
+    <button wx:if="{{canRetry}}" class="guide-result__secondary" hover-class="guide-result__secondary--pressed" bindtap="retryQuestion">
+      {{labels.retry}}
+    </button>
+    <text wx:elif="{{retryAfterText}}" class="guide-result__retry-wait">{{retryAfterText}}</text>
+  </view>
+
+  <view wx:elif="{{response}}" class="guide-result guide-result--{{guideState}}" aria-live="polite">
+    <view class="guide-result__head">
+      <view class="guide-result__heading">
+        <text class="guide-result__eyebrow">{{labels.answerTitle}}</text>
+        <text class="guide-result__mode">{{response.modeLabel}}</text>
+      </view>
+      <text class="evidence-badge evidence-badge--{{response.evidenceStatus}}">{{response.statusLabel}}</text>
+    </view>
+
+    <text class="guide-result__answer">{{response.answer}}</text>
+
+    <view wx:if="{{response.keyPoint}}" class="knowledge-point">
+      <text class="knowledge-point__label">{{labels.keyPointTitle}}</text>
+      <text class="knowledge-point__text">{{response.keyPoint}}</text>
+    </view>
+
+    <view wx:if="{{response.audienceNote}}" class="audience-note">
+      <text class="audience-note__label">{{labels.audienceNoteTitle}}</text>
+      <text class="audience-note__text">{{response.audienceNote}}</text>
+    </view>
+
+    <view wx:if="{{response.safetyNote}}" class="safety-note">
+      <text class="safety-note__label">{{labels.safetyNoteTitle}}</text>
+      <text class="safety-note__text">{{response.safetyNote}}</text>
+    </view>
+
+    <view wx:if="{{response.hasSources}}" class="source-section">
+      <view class="source-section__head">
+        <text class="source-section__title">{{labels.sourcesTitle}}</text>
+        <text class="source-section__count">{{response.sourceRefs.length}}</text>
+      </view>
+      <block wx:for="{{response.sourceRefs}}" wx:key="id">
+        <button
+          wx:if="{{item.url}}"
+          class="source-card"
+          data-id="{{item.id}}"
+          aria-label="{{labels.copySource}}：{{item.title}}"
+          hover-class="source-card--pressed"
+          bindtap="copySource"
+        >
+          <view class="source-card__index">{{index + 1}}</view>
+          <view class="source-card__body">
+            <text class="source-card__title">{{item.title}}</text>
+            <text wx:if="{{item.titleTranslationLabel}}" class="source-card__translation">{{item.titleTranslationLabel}}</text>
+            <text class="source-card__publisher">{{item.metadata}}</text>
+          </view>
+          <text class="source-card__action">↗</text>
+        </button>
+        <view wx:else class="source-card" aria-label="{{item.title}}，{{item.metadata}}">
+          <view class="source-card__index">{{index + 1}}</view>
+          <view class="source-card__body">
+            <text class="source-card__title">{{item.title}}</text>
+            <text wx:if="{{item.titleTranslationLabel}}" class="source-card__translation">{{item.titleTranslationLabel}}</text>
+            <text class="source-card__publisher">{{item.metadata}}</text>
+          </view>
+        </view>
+      </block>
+      <text wx:if="{{response.deliveryMode === 'local'}}" class="source-section__review-note">{{labels.reviewNote}}</text>
+    </view>
+
+    <view wx:if="{{response.hasFollowUps}}" class="follow-up-section">
+      <text class="follow-up-section__title">{{labels.followUpTitle}}</text>
+      <view class="follow-up-section__list">
+        <button
+          wx:for="{{response.followUpQuestions}}"
+          wx:key="*this"
+          class="follow-up-chip"
+          data-question="{{item}}"
+          aria-label="{{item}}"
+          hover-class="follow-up-chip--pressed"
+          bindtap="askFollowUp"
+        >{{item}} <text aria-hidden="true">›</text></button>
+      </view>
+    </view>
+
+    <button class="guide-result__clear" hover-class="guide-result__clear--pressed" bindtap="clearGuideSession">
+      {{labels.clear}}
+    </button>
+  </view>
+
+  <view class="guide-section">
+    <text class="guide-section__title">{{labels.promptTitle}}</text>
+    <text class="guide-section__subtitle">{{labels.promptSubtitle}}</text>
+    <view class="prompt-list">
+      <button
+        wx:for="{{prompts}}"
+        wx:key="id"
+        class="prompt-card"
+        data-id="{{item.id}}"
+        aria-label="{{item.ariaLabel}}"
+        hover-class="prompt-card--pressed"
+        hover-stay-time="80"
+        bindtap="openPrompt"
+      >
+        <text class="prompt-card__symbol">{{item.symbol}}</text>
+        <view class="prompt-card__body">
+          <text class="prompt-card__title">{{item.title}}</text>
+          <text class="prompt-card__description">{{item.description}}</text>
+        </view>
+        <text class="prompt-card__arrow">›</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="mode-card">
+    <text class="mode-card__title">{{labels.modeTitle}}</text>
+    <audience-switch
+      items="{{audiences}}"
+      active-mode="{{audienceMode}}"
+      reduced-motion="{{reducedMotion}}"
+      bind:change="onAudienceChange"
+    />
+    <text wx:if="{{activeAudience}}" class="mode-card__guidance">{{activeAudience.guidance}}</text>
+  </view>
+</view>

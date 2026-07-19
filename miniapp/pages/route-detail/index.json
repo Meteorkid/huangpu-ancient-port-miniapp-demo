@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index",
+    "language-switch": "/components/language-switch/index"
+  },
+  "navigationBarTitleText": "路线详情"
+}

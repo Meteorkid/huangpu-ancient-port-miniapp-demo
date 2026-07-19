@@ -1,9 +1,16 @@
-<view class="heritage-card" bindtap="openDetail">
+<view
+  class="heritage-card"
+  aria-label="{{item.title}}，{{item.summary}}"
+  aria-role="button"
+  hover-class="heritage-card--pressed"
+  hover-stay-time="80"
+  bindtap="openDetail"
+>
   <view wx:if="{{item.imageUrl}}" class="heritage-card__media">
     <image class="media-image" src="{{item.imageUrl}}" mode="aspectFill" />
   </view>
   <view wx:else class="heritage-card__media media-placeholder heritage-card__media--{{item.tone}}">
-    <text class="media-mark">图片待补充</text>
+    <text class="media-mark">{{item.imageFallbackText}}</text>
   </view>
   <view class="heritage-card__body">
     <text wx:if="{{showCategory}}" class="heritage-card__category">{{item.categoryLabel}}</text>

@@ -11,6 +11,10 @@ Component({
     actionText: {
       type: String,
       value: ''
+    },
+    sealText: {
+      type: String,
+      value: '古'
     }
   },
   methods: {

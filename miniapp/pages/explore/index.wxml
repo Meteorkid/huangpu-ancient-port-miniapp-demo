@@ -1,12 +1,34 @@
-<view class="page-shell explore-page">
+<view class="page-shell explore-page {{reducedMotion ? 'page-shell--static' : ''}}">
   <view class="page-head">
     <view>
-      <text class="page-eyebrow">EXPLORE THE PORT</text>
-      <text class="page-title">{{pageTitle}}</text>
+      <text class="page-eyebrow">{{labels.eyebrow}}</text>
+      <text class="page-title">{{labels.title}}</text>
     </view>
     <language-switch language="{{language}}" bind:change="onLanguageChange" />
   </view>
-  <text class="page-subtitle">{{pageSubtitle}}</text>
+  <text class="page-subtitle">{{labels.subtitle}}</text>
+
+  <view class="view-switch" aria-label="{{labels.viewTitle}}">
+    <text class="view-switch__label">{{labels.viewTitle}}</text>
+    <view class="view-switch__actions">
+      <button
+        class="view-switch__button {{viewMode === 'list' ? 'view-switch__button--active' : ''}}"
+        data-view="list"
+        aria-label="{{labels.listView}}"
+        aria-pressed="{{viewMode === 'list'}}"
+        hover-class="view-switch__button--pressed"
+        bindtap="selectView"
+      >{{labels.listView}}</button>
+      <button
+        class="view-switch__button {{viewMode === 'map' ? 'view-switch__button--active' : ''}}"
+        data-view="map"
+        aria-label="{{labels.mapView}}"
+        aria-pressed="{{viewMode === 'map'}}"
+        hover-class="view-switch__button--pressed"
+        bindtap="selectView"
+      >{{labels.mapView}}</button>
+    </view>
+  </view>
 
   <scroll-view class="chip-scroll" scroll-x="true" show-scrollbar="false">
     <view class="chip-row">
@@ -15,22 +37,55 @@
         wx:key="id"
         class="filter-chip {{activeCategory === item.id ? 'filter-chip--active' : ''}}"
         data-category="{{item.id}}"
+        aria-pressed="{{activeCategory === item.id}}"
+        hover-class="filter-chip--pressed"
+        hover-stay-time="80"
         bindtap="selectCategory"
       >{{item.label}}</button>
     </view>
   </scroll-view>
 
-  <view wx:if="{{heritageList.length}}" class="heritage-list">
-    <heritage-card wx:for="{{heritageList}}" wx:key="id" item="{{item}}" />
+  <view wx:if="{{viewMode === 'map'}}" class="map-panel">
+    <map
+      wx:if="{{map.markers.length}}"
+      class="heritage-map"
+      longitude="{{map.center.longitude}}"
+      latitude="{{map.center.latitude}}"
+      scale="18"
+      markers="{{map.markers}}"
+      show-location="{{false}}"
+      enable-zoom="{{true}}"
+      enable-scroll="{{true}}"
+      bindmarkertap="openMapMarker"
+      binderror="onMapError"
+    ></map>
+    <empty-state
+      wx:else
+      title="{{labels.mapEmpty}}"
+      description="{{labels.emptyDescription}}"
+      seal-text="{{labels.emptySeal}}"
+    />
+    <view class="map-panel__hint">
+      <text class="map-panel__hint-icon">⌁</text>
+      <text>{{labels.mapHint}}</text>
+    </view>
   </view>
-  <empty-state
-    wx:else
-    title="{{language === 'en' ? 'Content is being prepared' : '内容正在整理'}}"
-    description="{{language === 'en' ? 'Try another category or return later.' : '可尝试切换分类，或稍后再来查看。'}}"
-  />
 
-  <view class="route-section">
-    <text class="route-section__title">{{routeTitle}}</text>
-    <route-timeline wx:for="{{routes}}" wx:key="id" route="{{item}}" />
+  <block wx:else>
+    <view wx:if="{{heritageList.length}}" class="heritage-list">
+      <heritage-card wx:for="{{heritageList}}" wx:key="id" item="{{item}}" />
+    </view>
+    <empty-state
+      wx:else
+      title="{{labels.emptyTitle}}"
+      description="{{labels.emptyDescription}}"
+      seal-text="{{labels.emptySeal}}"
+    />
+  </block>
+
+  <view id="route-section" class="route-section">
+    <text class="route-section__title">{{labels.routeTitle}}</text>
+    <text class="route-section__subtitle">{{labels.routeSubtitle}}</text>
+    <route-timeline wx:for="{{routes}}" wx:key="id" route="{{item}}" bind:open="openRoute" />
   </view>
 </view>

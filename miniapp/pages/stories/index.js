@@ -1,8 +1,11 @@
 const contentService = require('../../services/content-service');
+const localStateService = require('../../services/local-state-service');
+const navigationService = require('../../services/app-shell-navigation-service');
 
 Page({
   data: {
-    language: 'zh',
+    language: localStateService.getLanguage(),
+    reducedMotion: localStateService.getReducedMotion(),
     activeType: 'story',
     items: [],
     selectedItem: null,
@@ -10,35 +13,46 @@ Page({
   },
 
   onLoad() {
-    this.renderPage();
+    this.syncLanguage();
+  },
+
+  onShow() {
+    this.syncLanguage();
   },
 
   onLanguageChange(event) {
-    this.setData({ language: event.detail.language, selectedItem: null }, () => this.renderPage());
+    const language = event.detail.language;
+    if (!localStateService.saveLanguage(language)) {
+      return;
+    }
+
+    navigationService.applyNavigationLanguage(language, 'stories');
+    this.setData({ language, selectedItem: null }, () => this.renderPage());
   },
 
   selectType(event) {
-    this.setData({ activeType: event.currentTarget.dataset.type, selectedItem: null }, () => this.renderPage());
+    const type = event.currentTarget.dataset.type;
+    if (!['story', 'activity'].includes(type)) {
+      return;
+    }
+
+    this.setData({ activeType: type, selectedItem: null }, () => this.renderPage());
+  },
+
+  syncLanguage() {
+    const language = localStateService.getLanguage();
+    const reducedMotion = localStateService.getReducedMotion();
+    navigationService.applyNavigationLanguage(language, 'stories');
+
+    if (language === this.data.language && reducedMotion === this.data.reducedMotion && this.data.labels.title) {
+      return;
+    }
+
+    this.setData({ language, reducedMotion, selectedItem: null }, () => this.renderPage());
   },
 
   renderPage() {
-    const isEnglish = this.data.language === 'en';
-    this.setData({
-      items: contentService.listStories(this.data.activeType, this.data.language),
-      labels: {
-        eyebrow: isEnglish ? 'VOICES AND GATHERINGS' : '声音与相遇',
-        title: isEnglish ? 'Stories & Events' : '故事与活动',
-        subtitle: isEnglish
-          ? 'A place for approved oral histories, field notes, and public activities.'
-          : '用于承载已授权口述史、田野笔记与公共活动的信息空间。',
-        story: isEnglish ? 'Stories' : '故事',
-        activity: isEnglish ? 'Events' : '活动',
-        read: isEnglish ? 'Read more' : '阅读全文',
-        close: isEnglish ? 'Close' : '收起',
-        emptyTitle: isEnglish ? 'More content is coming' : '更多内容正在整理',
-        emptyDescription: isEnglish ? 'Please return later.' : '欢迎稍后回来查看。'
-      }
-    });
+    this.setData(contentService.getStoriesPage(this.data.activeType, this.data.language));
   },
 
   openItem(event) {

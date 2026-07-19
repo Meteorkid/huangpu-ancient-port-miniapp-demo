@@ -7,15 +7,21 @@
 }
 
 .language-switch__item {
-  min-width: 58rpx;
-  height: 52rpx;
+  min-width: 72rpx;
+  height: 72rpx;
   padding: 0 14rpx;
   color: #65746f;
   font-size: 22rpx;
-  line-height: 52rpx;
+  line-height: 72rpx;
+  transform: scale(1);
+  transition: color 180ms ease, background-color 180ms ease, transform 100ms ease;
 }
 
 .language-switch__item--active {
   color: #fffdf8;
   background: #0e3a3d;
+}
+
+.language-switch__item--pressed {
+  transform: scale(0.94);
 }

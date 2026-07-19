@@ -1,14 +1,22 @@
-<view class="page-shell detail-page">
+<view class="page-shell detail-page {{reducedMotion ? 'page-shell--static' : ''}}">
   <block wx:if="{{heritage}}">
     <view class="detail-media">
-      <image wx:if="{{heritage.imageUrl}}" class="media-image" src="{{heritage.imageUrl}}" mode="aspectFill" />
+      <image
+        wx:if="{{heritage.imageUrl}}"
+        class="media-image"
+        src="{{heritage.imageUrl}}"
+        mode="aspectFill"
+        data-url="{{heritage.imageUrl}}"
+        bindtap="previewGallery"
+      />
       <view wx:else class="detail-media__placeholder media-placeholder detail-media__{{heritage.tone}}">
-        <text class="media-mark">图片待补充</text>
+        <text class="media-mark">{{heritage.imageFallbackText}}</text>
       </view>
       <view class="detail-media__topbar">
         <view class="detail-media__category">{{heritage.categoryLabel}}</view>
         <language-switch language="{{language}}" bind:change="onLanguageChange" />
       </view>
+      <view wx:if="{{heritage.mediaNote}}" class="detail-media__note">{{heritage.mediaNote}}</view>
     </view>
 
     <view class="detail-main">
@@ -17,7 +25,13 @@
           <text class="page-eyebrow">{{labels.category}}</text>
           <text class="detail-title">{{heritage.title}}</text>
         </view>
-        <button class="favorite-button {{isFavorite ? 'favorite-button--active' : ''}}" bindtap="toggleFavorite">
+        <button
+          class="favorite-button {{isFavorite ? 'favorite-button--active' : ''}}"
+          aria-pressed="{{isFavorite}}"
+          hover-class="favorite-button--pressed"
+          hover-stay-time="80"
+          bindtap="toggleFavorite"
+        >
           <text>{{isFavorite ? '♥' : '♡'}}</text>
           <text>{{isFavorite ? labels.favorited : labels.favorite}}</text>
         </button>
@@ -35,9 +49,45 @@
         </view>
       </view>
 
+      <view wx:if="{{landmarkGuideAvailable}}" class="landmark-entry">
+        <view class="landmark-entry__mark">⌖</view>
+        <view class="landmark-entry__copy">
+          <text class="landmark-entry__title">{{labels.landmarkGuide}}</text>
+          <text class="landmark-entry__description">{{labels.landmarkGuideDescription}}</text>
+        </view>
+        <button
+          class="landmark-entry__button"
+          hover-class="landmark-entry__button--pressed"
+          bindtap="openLandmarkGuide"
+        >{{labels.openLandmarkGuide}}</button>
+      </view>
+
+      <view wx:if="{{galleryUrls.length}}" class="detail-gallery">
+        <text class="detail-section-title">{{labels.gallery}}</text>
+        <scroll-view scroll-x class="detail-gallery__scroll" show-scrollbar="false">
+          <image
+            wx:for="{{galleryUrls}}"
+            wx:key="*this"
+            class="detail-gallery__image"
+            src="{{item}}"
+            mode="aspectFill"
+            data-url="{{item}}"
+            bindtap="previewGallery"
+          />
+        </scroll-view>
+      </view>
+
       <view class="detail-story">
         <text class="detail-section-title">{{labels.story}}</text>
         <text wx:for="{{heritage.story}}" wx:key="index" class="detail-paragraph">{{item}}</text>
+      </view>
+
+      <view wx:if="{{heritage.learningTips.length}}" class="learning-box">
+        <text class="detail-section-title">{{labels.learningTips}}</text>
+        <view wx:for="{{heritage.learningTips}}" wx:key="index" class="learning-box__item">
+          <text class="learning-box__index">{{index + 1}}</text>
+          <text class="learning-box__text">{{item}}</text>
+        </view>
       </view>
 
       <view class="status-note">
@@ -47,7 +97,7 @@
 
       <view wx:if="{{routes.length}}" class="detail-routes">
         <text class="detail-section-title">{{labels.relatedRoute}}</text>
-        <route-timeline wx:for="{{routes}}" wx:key="id" route="{{item}}" />
+        <route-timeline wx:for="{{routes}}" wx:key="id" route="{{item}}" bind:open="openRoute" />
       </view>
     </view>
   </block>
@@ -56,6 +106,7 @@
     title="{{labels.missingTitle}}"
     description="{{labels.missingDescription}}"
     action-text="{{labels.back}}"
+    seal-text="{{labels.emptySeal}}"
     bind:action="backToExplore"
   />
 </view>

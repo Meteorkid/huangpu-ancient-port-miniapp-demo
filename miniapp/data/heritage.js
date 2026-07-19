@@ -29,8 +29,18 @@ const heritageItems = [
       zh: '传统村落与海丝文化节点',
       en: 'Traditional village and Maritime Silk Road node'
     },
-    imageUrl: '',
-    gallery: [],
+    imageAssetId: '',
+    galleryAssetIds: [],
+    learningTips: [
+      {
+        zh: '先看水岸，再看村落街巷，理解“港”与“村”如何互相支撑。',
+        en: 'Start from the waterfront, then read the village lanes to see how port and village supported each other.'
+      },
+      {
+        zh: '适合让学生记录三类证据：空间、物品与人物往来。',
+        en: 'Ask learners to record three kinds of evidence: space, objects, and movement of people.'
+      }
+    ],
     routeIds: ['trade-route'],
     coordinates: [113.3949, 23.0922]
   },
@@ -64,8 +74,18 @@ const heritageItems = [
       zh: '口岸遗迹',
       en: 'Port heritage'
     },
-    imageUrl: '',
-    gallery: [],
+    imageAssetId: '',
+    galleryAssetIds: [],
+    learningTips: [
+      {
+        zh: '观察码头、水道和船只停靠关系，把“贸易”先理解成一套空间系统。',
+        en: 'Observe the wharf, waterway, and anchorage to first understand trade as a spatial system.'
+      },
+      {
+        zh: '普通游客可从“为什么船要停在这里”这个问题进入。',
+        en: 'Visitors can begin with one question: why did ships anchor here?'
+      }
+    ],
     routeIds: ['trade-route'],
     coordinates: [113.3947, 23.0919]
   },
@@ -99,8 +119,18 @@ const heritageItems = [
       zh: '海丝通商展示点',
       en: 'Maritime trade interpretation site'
     },
-    imageUrl: '',
-    gallery: [],
+    imageAssetId: '',
+    galleryAssetIds: [],
+    learningTips: [
+      {
+        zh: '研学团队可围绕“谁查验、查验什么、如何记录”组织讨论。',
+        en: 'Study groups can discuss who inspected goods, what was inspected, and how it was recorded.'
+      },
+      {
+        zh: '留学生可把广州口岸制度放入全球贸易史中比较。',
+        en: 'International students can compare Guangzhou’s port system with wider global trade history.'
+      }
+    ],
     routeIds: ['trade-route'],
     coordinates: [113.3952, 23.0924]
   },
@@ -134,8 +164,18 @@ const heritageItems = [
       zh: '村落格局',
       en: 'Village fabric'
     },
-    imageUrl: '',
-    gallery: [],
+    imageAssetId: '',
+    galleryAssetIds: [],
+    learningTips: [
+      {
+        zh: '沿街寻找水岸方向、店铺界面和宗族空间，建立“贸易进入生活”的线索。',
+        en: 'Walk the street to connect waterfront direction, shop fronts, and clan spaces as clues to trade entering daily life.'
+      },
+      {
+        zh: '低年级学生可用拍照或速写记录一处建筑细节。',
+        en: 'Younger learners can document one architectural detail through a photo or quick sketch.'
+      }
+    ],
     routeIds: ['trade-route'],
     coordinates: [113.3954, 23.0928]
   },
@@ -169,8 +209,14 @@ const heritageItems = [
       zh: '行商与侨乡记忆',
       en: 'Merchant and overseas-Chinese memory'
     },
-    imageUrl: '',
-    gallery: [],
+    imageAssetId: '',
+    galleryAssetIds: [],
+    learningTips: [
+      {
+        zh: '把建筑看作贸易网络进入家庭、宗族和侨乡关系的线索。',
+        en: 'Read the buildings as clues to how trade networks entered family, clan, and overseas-Chinese ties.'
+      }
+    ],
     routeIds: ['trade-route'],
     coordinates: [113.3958, 23.0931]
   },
@@ -204,41 +250,16 @@ const heritageItems = [
       zh: '广州市文物保护单位（示例资料）',
       en: 'Guangzhou cultural relic protection unit (sample data)'
     },
-    imageUrl: '',
-    gallery: [],
-    routeIds: ['trade-route'],
-    coordinates: [113.3961, 23.0933]
-  },
-  {
-    id: 'trade-route',
-    category: 'route',
-    tone: 'navy',
-    title: {
-      zh: '一口通商贸易线',
-      en: 'Canton Trade Trail'
-    },
-    summary: {
-      zh: '用一条步行线串起停泊、查验、街市与村落记忆。',
-      en: 'A walking trail linking anchorage, customs, market streets, and village memory.'
-    },
-    story: [
+    imageAssetId: '',
+    galleryAssetIds: [],
+    learningTips: [
       {
-        zh: '这是一条用于理解古港整体逻辑的叙事路线，而非实时导航。建议根据现场开放和交通情况调整步行顺序。',
-        en: 'This is an interpretive route rather than live navigation. Adjust the walking order according to on-site access and traffic.'
+        zh: '重点观察屋顶、砖木石构件和公共礼仪空间。',
+        en: 'Focus on rooflines, brick-wood-stone details, and public ritual space.'
       }
     ],
-    address: {
-      zh: '古港—直街—纪念馆—村落',
-      en: 'Port – Main Street – Memorial Hall – Village'
-    },
-    heritageLevel: {
-      zh: '推荐导览路线',
-      en: 'Recommended interpretation route'
-    },
-    imageUrl: '',
-    gallery: [],
     routeIds: ['trade-route'],
-    coordinates: []
+    coordinates: [113.3961, 23.0933]
   }
 ];
 

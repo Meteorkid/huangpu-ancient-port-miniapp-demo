@@ -5,6 +5,7 @@
   border-radius: 22rpx;
   background: #fffdf8;
   box-shadow: 0 10rpx 24rpx rgba(32, 52, 53, 0.05);
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
 
 .task-card--completed {
@@ -52,6 +53,26 @@
   background: #f6ead5;
 }
 
+.task-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 16rpx;
+}
+
+.task-card__chip {
+  padding: 8rpx 12rpx;
+  border-radius: 999rpx;
+  color: #2f635d;
+  font-size: 20rpx;
+  background: #e8f1ec;
+}
+
+.task-card__chip--warm {
+  color: #8a5a2f;
+  background: #f6ead5;
+}
+
 .task-card__description {
   display: block;
   margin-top: 16rpx;
@@ -94,6 +115,13 @@
   line-height: 1.5;
 }
 
+.task-card__extension-label {
+  flex: 0 0 auto;
+  padding: 2rpx 8rpx;
+  border-radius: 8rpx;
+  background: #f4ebe0;
+}
+
 .task-card__actions {
   margin-top: 22rpx;
 }
@@ -101,6 +129,8 @@
 .task-card__location {
   color: #516862;
   font-size: 23rpx;
+  transform: scale(1);
+  transition: color 160ms ease, transform 100ms ease;
 }
 
 .task-card__complete {
@@ -109,8 +139,20 @@
   color: #fffdf8;
   font-size: 23rpx;
   background: #0e3a3d;
+  transform: scale(1);
+  transition: background-color 180ms ease, transform 100ms ease;
 }
 
 .task-card--completed .task-card__complete {
   background: #5f876d;
+}
+
+.task-card__location--pressed {
+  color: #a84b2b;
+  transform: scale(0.96);
+}
+
+.task-card__complete--pressed {
+  background: #28585a;
+  transform: scale(0.96);
 }

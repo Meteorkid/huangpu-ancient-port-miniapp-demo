@@ -1,4 +1,4 @@
-<view class="page-shell profile-page">
+<view class="page-shell profile-page {{reducedMotion ? 'page-shell--static' : ''}}">
   <view class="page-head">
     <view>
       <text class="page-eyebrow">{{labels.eyebrow}}</text>
@@ -7,6 +7,30 @@
     <language-switch language="{{language}}" bind:change="onLanguageChange" />
   </view>
   <text class="page-subtitle">{{labels.subtitle}}</text>
+
+  <view class="profile-mode">
+    <text class="profile-mode__title">{{labels.audienceTitle}}</text>
+    <text class="profile-mode__subtitle">{{labels.audienceSubtitle}}</text>
+    <audience-switch
+      items="{{audiences}}"
+      active-mode="{{audienceMode}}"
+      bind:change="onAudienceChange"
+    />
+  </view>
+
+  <view class="profile-setting">
+    <view class="profile-setting__text">
+      <text class="profile-setting__title">{{labels.motionTitle}}</text>
+      <text class="profile-setting__description">{{labels.motionDescription}}</text>
+    </view>
+    <button
+      class="profile-setting__toggle {{reducedMotion ? 'profile-setting__toggle--active' : ''}}"
+      aria-pressed="{{reducedMotion}}"
+      hover-class="profile-setting__toggle--pressed"
+      hover-stay-time="80"
+      bindtap="toggleReducedMotion"
+    >{{reducedMotion ? labels.motionOn : labels.motionOff}}</button>
+  </view>
 
   <view class="profile-section">
     <text class="profile-section__title">{{labels.favorites}}</text>
@@ -18,6 +42,7 @@
       title="{{labels.noFavoritesTitle}}"
       description="{{labels.noFavoritesDescription}}"
       action-text="{{labels.explore}}"
+      seal-text="{{labels.emptySeal}}"
       bind:action="goExplore"
     />
   </view>
@@ -35,9 +60,10 @@
       title="{{labels.noTasksTitle}}"
       description="{{labels.noTasksDescription}}"
       action-text="{{labels.study}}"
+      seal-text="{{labels.emptySeal}}"
       bind:action="goStudy"
     />
   </view>
 
-  <button class="clear-button" bindtap="clearDemoState">{{labels.clear}}</button>
+  <button class="clear-button" hover-class="clear-button--pressed" hover-stay-time="80" bindtap="clearDemoState">{{labels.clear}}</button>
 </view>

@@ -1,0 +1,409 @@
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.route-hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 28rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  color: #fffdf8;
+  background: linear-gradient(145deg, #0e3a3d, #183f42 62%, #315958);
+  box-shadow: 0 16rpx 38rpx rgba(14, 58, 61, 0.18);
+}
+
+.route-hero__line {
+  position: absolute;
+  right: -80rpx;
+  bottom: -50rpx;
+  width: 430rpx;
+  height: 150rpx;
+  border: 2rpx solid rgba(240, 207, 143, 0.22);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+.route-hero__meta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22rpx;
+}
+
+.route-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.route-meta__label {
+  color: rgba(255, 253, 248, 0.62);
+  font-size: 19rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.route-meta__value {
+  margin-top: 9rpx;
+  color: #fffdf8;
+  font-size: 26rpx;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.route-hero__audience {
+  position: relative;
+  margin-top: 24rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid rgba(255, 253, 248, 0.14);
+}
+
+.route-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+
+.route-tag {
+  padding: 8rpx 13rpx;
+  border: 1rpx solid rgba(255, 253, 248, 0.22);
+  border-radius: 99rpx;
+  color: #f0dfb8;
+  font-size: 20rpx;
+  background: rgba(255, 253, 248, 0.06);
+}
+
+.progress-card {
+  margin-top: 22rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(22, 61, 61, 0.08);
+  border-radius: 20rpx;
+  background: #fffdf8;
+}
+
+.progress-card__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.progress-card__label,
+.progress-card__text {
+  display: block;
+}
+
+.progress-card__label {
+  color: #a84b2b;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.progress-card__text {
+  margin-top: 7rpx;
+  color: #274343;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.progress-card__percent {
+  color: #173c3c;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.progress-track {
+  overflow: hidden;
+  height: 10rpx;
+  margin-top: 18rpx;
+  border-radius: 99rpx;
+  background: #e4e8e0;
+}
+
+.progress-track__value {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a84b2b, #d79b4b);
+  transition: width 260ms ease;
+}
+
+.manual-card,
+.complete-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15rpx;
+  margin-top: 18rpx;
+  padding: 20rpx;
+  border-radius: 17rpx;
+}
+
+.manual-card {
+  color: #5f716a;
+  background: #e9eee8;
+}
+
+.manual-card__icon {
+  flex: 0 0 auto;
+  color: #a84b2b;
+  font-size: 30rpx;
+}
+
+.manual-card__title,
+.manual-card__description,
+.complete-card__title,
+.complete-card__description {
+  display: block;
+}
+
+.manual-card__title,
+.complete-card__title {
+  color: #254343;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.manual-card__description,
+.complete-card__description {
+  margin-top: 7rpx;
+  font-size: 21rpx;
+  line-height: 1.55;
+}
+
+.complete-card {
+  color: #527563;
+  background: #e5f0e7;
+}
+
+.complete-card__mark {
+  display: flex;
+  flex: 0 0 42rpx;
+  align-items: center;
+  justify-content: center;
+  height: 42rpx;
+  border-radius: 50%;
+  color: #fff;
+  background: #4f8a6c;
+}
+
+.checkpoint-list {
+  margin-top: 34rpx;
+}
+
+.checkpoint {
+  display: flex;
+  align-items: stretch;
+}
+
+.checkpoint__rail {
+  display: flex;
+  flex: 0 0 54rpx;
+  flex-direction: column;
+  align-items: center;
+}
+
+.checkpoint__index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42rpx;
+  height: 42rpx;
+  border: 2rpx solid #c6cec4;
+  border-radius: 50%;
+  color: #7a8781;
+  font-size: 21rpx;
+  font-weight: 700;
+  background: #f7f3ea;
+}
+
+.checkpoint--current .checkpoint__index {
+  border-color: #a84b2b;
+  color: #fffdf8;
+  background: #a84b2b;
+  box-shadow: 0 0 0 8rpx rgba(168, 75, 43, 0.1);
+}
+
+.checkpoint--reached .checkpoint__index {
+  border-color: #4f8a6c;
+  color: #fff;
+  background: #4f8a6c;
+}
+
+.checkpoint__line {
+  width: 2rpx;
+  flex: 1;
+  min-height: 30rpx;
+  margin: 7rpx 0;
+  background: #cdd5cb;
+}
+
+.checkpoint--reached .checkpoint__line {
+  background: #88aa95;
+}
+
+.checkpoint__body {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 20rpx 12rpx;
+  padding: 23rpx;
+  border: 1rpx solid rgba(22, 61, 61, 0.08);
+  border-radius: 20rpx;
+  background: #fffdf8;
+  box-shadow: 0 8rpx 22rpx rgba(31, 54, 48, 0.05);
+}
+
+.checkpoint--current .checkpoint__body {
+  border-color: rgba(168, 75, 43, 0.32);
+  box-shadow: 0 10rpx 28rpx rgba(168, 75, 43, 0.09);
+}
+
+.checkpoint--locked .checkpoint__body {
+  border-style: dashed;
+  background: #f4f2eb;
+}
+
+.checkpoint--locked .checkpoint__status {
+  color: #68766f;
+}
+
+.checkpoint__status,
+.checkpoint__title,
+.checkpoint__description,
+.checkpoint__hint-label,
+.checkpoint__hint-text {
+  display: block;
+}
+
+.checkpoint__status {
+  color: #a84b2b;
+  font-size: 19rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.checkpoint--reached .checkpoint__status {
+  color: #4f8a6c;
+}
+
+.checkpoint__title {
+  margin-top: 8rpx;
+  color: #234141;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.checkpoint__description {
+  margin-top: 10rpx;
+  color: #6d7c77;
+  font-size: 23rpx;
+  line-height: 1.58;
+}
+
+.checkpoint__hint {
+  margin-top: 16rpx;
+  padding: 15rpx;
+  border-radius: 13rpx;
+  background: #f1f1e9;
+}
+
+.checkpoint__hint-label {
+  color: #8b5b35;
+  font-size: 18rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.checkpoint__hint-text {
+  margin-top: 6rpx;
+  color: #66756f;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.checkpoint__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.checkpoint__compass,
+.checkpoint__place,
+.checkpoint__confirm {
+  flex: 1 1 220rpx;
+  padding: 14rpx 16rpx;
+  border-radius: 13rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  transition: background-color 180ms ease, transform 100ms ease;
+}
+
+.checkpoint__compass {
+  color: #fffdf8;
+  background: #173f3e;
+}
+
+.checkpoint__place {
+  border: 1rpx solid #b9c5bb;
+  color: #34524e;
+  background: #fffdf8;
+}
+
+.checkpoint__confirm {
+  color: #fffdf8;
+  background: #a84b2b;
+}
+
+.checkpoint__place--pressed,
+.checkpoint__compass--pressed,
+.checkpoint__confirm--pressed {
+  transform: scale(0.975);
+}
+
+.checkpoint__compass--pressed {
+  background: #0e3434;
+}
+
+.checkpoint__place--pressed {
+  background: #edf0e9;
+}
+
+.checkpoint__confirm--pressed {
+  background: #8e3d24;
+}
+
+.reset-button {
+  width: 100%;
+  margin-top: 12rpx;
+  padding: 18rpx;
+  border: 1rpx solid #cfb8aa;
+  border-radius: 15rpx;
+  color: #945038;
+  font-size: 23rpx;
+  background: transparent;
+  transition: background-color 180ms ease, transform 100ms ease;
+}
+
+.reset-button--pressed {
+  background: #f2e7dd;
+  transform: scale(0.985);
+}
+
+.route-missing {
+  margin-top: 36rpx;
+}
+
+.page-shell--static .progress-track__value,
+.page-shell--static .checkpoint__compass,
+.page-shell--static .checkpoint__place,
+.page-shell--static .checkpoint__confirm,
+.page-shell--static .reset-button {
+  transition: none;
+}

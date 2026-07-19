@@ -6,12 +6,26 @@
     </view>
     <text class="route-timeline__duration">{{route.duration}}</text>
   </view>
+  <button
+    wx:if="{{route.actionText}}"
+    class="route-timeline__action"
+    aria-label="{{route.actionText}}，{{route.title}}"
+    hover-class="route-timeline__action--pressed"
+    bindtap="openRoute"
+  >
+    <text>{{route.actionText}}</text>
+    <text>→</text>
+  </button>
   <view class="route-timeline__steps">
     <view
       wx:for="{{route.steps}}"
-      wx:key="index"
+      wx:key="id"
       class="route-timeline__step"
       data-heritage-id="{{item.heritageId}}"
+      aria-label="{{item.title}}，{{item.description}}"
+      aria-role="button"
+      hover-class="route-timeline__step--pressed"
+      hover-stay-time="80"
       bindtap="openStep"
     >
       <view class="route-timeline__rail">

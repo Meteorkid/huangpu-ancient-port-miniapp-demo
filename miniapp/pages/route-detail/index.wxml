@@ -1,0 +1,129 @@
+<view class="page-shell route-page {{reducedMotion ? 'page-shell--static' : ''}}">
+  <view class="page-head">
+    <view>
+      <text class="page-eyebrow">{{labels.eyebrow}}</text>
+      <text wx:if="{{route}}" class="page-title">{{route.title}}</text>
+    </view>
+    <language-switch language="{{language}}" bind:change="onLanguageChange" />
+  </view>
+
+  <block wx:if="{{route}}">
+    <text class="page-subtitle">{{route.summary}}</text>
+
+    <view class="route-hero">
+      <view class="route-hero__line"></view>
+      <view class="route-hero__meta">
+        <view class="route-meta">
+          <text class="route-meta__label">{{labels.duration}}</text>
+          <text class="route-meta__value">{{route.duration}}</text>
+        </view>
+        <view class="route-meta">
+          <text class="route-meta__label">{{labels.distance}}</text>
+          <text class="route-meta__value">{{route.distanceText}}</text>
+        </view>
+      </view>
+      <view class="route-hero__audience">
+        <text class="route-meta__label">{{labels.audience}}</text>
+        <view class="route-tags">
+          <text wx:for="{{route.audiences}}" wx:key="id" class="route-tag">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="progress-card">
+      <view class="progress-card__head">
+        <view>
+          <text class="progress-card__label">{{labels.progress}}</text>
+          <text class="progress-card__text">{{progress.text}}</text>
+        </view>
+        <text class="progress-card__percent">{{progress.percent}}%</text>
+      </view>
+      <view class="progress-track">
+        <view class="progress-track__value" style="width: {{progress.percent}}%;"></view>
+      </view>
+    </view>
+
+    <view class="manual-card">
+      <text class="manual-card__icon">⌁</text>
+      <view>
+        <text class="manual-card__title">{{labels.manualMode}}</text>
+        <text class="manual-card__description">{{labels.manualDescription}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{progress.completed}}" class="complete-card">
+      <text class="complete-card__mark">✓</text>
+      <view>
+        <text class="complete-card__title">{{labels.completedTitle}}</text>
+        <text class="complete-card__description">{{labels.completedDescription}}</text>
+      </view>
+    </view>
+
+    <view class="checkpoint-list">
+      <view
+        wx:for="{{route.steps}}"
+        wx:key="id"
+        class="checkpoint checkpoint--{{item.reached ? 'reached' : (item.current ? 'current' : 'locked')}}"
+      >
+        <view class="checkpoint__rail">
+          <text class="checkpoint__index">{{item.reached ? '✓' : item.index}}</text>
+          <view wx:if="{{index !== route.steps.length - 1}}" class="checkpoint__line"></view>
+        </view>
+        <view class="checkpoint__body">
+          <text class="checkpoint__status">{{item.statusText}}</text>
+          <text class="checkpoint__title">{{item.title}}</text>
+          <text class="checkpoint__description">{{item.description}}</text>
+
+          <view class="checkpoint__hint">
+            <text class="checkpoint__hint-label">{{labels.landmark}}</text>
+            <text class="checkpoint__hint-text">{{item.landmark}}</text>
+          </view>
+          <view class="checkpoint__hint">
+            <text class="checkpoint__hint-label">{{labels.arrivalHint}}</text>
+            <text class="checkpoint__hint-text">{{item.arrivalHint}}</text>
+          </view>
+
+          <view class="checkpoint__actions">
+            <button
+              wx:if="{{item.current && item.landmarkGuideAvailable}}"
+              class="checkpoint__compass"
+              data-id="{{item.id}}"
+              hover-class="checkpoint__compass--pressed"
+              bindtap="openLandmarkGuide"
+            >{{labels.openLandmarkGuide}}</button>
+            <button
+              class="checkpoint__place"
+              data-heritage-id="{{item.heritageId}}"
+              hover-class="checkpoint__place--pressed"
+              bindtap="openPlace"
+            >{{labels.openPlace}}</button>
+            <button
+              wx:if="{{item.current}}"
+              class="checkpoint__confirm"
+              data-id="{{item.id}}"
+              hover-class="checkpoint__confirm--pressed"
+              bindtap="confirmCheckpoint"
+            >{{labels.confirmArrival}}</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button
+      wx:if="{{progress.reachedCount}}"
+      class="reset-button"
+      hover-class="reset-button--pressed"
+      bindtap="resetProgress"
+    >{{labels.reset}}</button>
+  </block>
+
+  <view wx:else class="route-missing">
+    <empty-state
+      title="{{labels.missingTitle}}"
+      description="{{labels.missingDescription}}"
+      action-text="{{labels.back}}"
+      seal-text="{{labels.emptySeal}}"
+      bind:action="backToRoutes"
+    />
+  </view>
+</view>

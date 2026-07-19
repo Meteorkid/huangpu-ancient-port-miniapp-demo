@@ -1,4 +1,4 @@
-<view class="page-shell stories-page">
+<view class="page-shell stories-page {{reducedMotion ? 'page-shell--static' : ''}}">
   <view class="page-head">
     <view>
       <text class="page-eyebrow">{{labels.eyebrow}}</text>
@@ -9,12 +9,12 @@
   <text class="page-subtitle">{{labels.subtitle}}</text>
 
   <view class="story-tabs">
-    <button class="story-tabs__item {{activeType === 'story' ? 'story-tabs__item--active' : ''}}" data-type="story" bindtap="selectType">{{labels.story}}</button>
-    <button class="story-tabs__item {{activeType === 'activity' ? 'story-tabs__item--active' : ''}}" data-type="activity" bindtap="selectType">{{labels.activity}}</button>
+    <button class="story-tabs__item {{activeType === 'story' ? 'story-tabs__item--active' : ''}}" data-type="story" hover-class="story-tabs__item--pressed" hover-stay-time="80" bindtap="selectType">{{labels.story}}</button>
+    <button class="story-tabs__item {{activeType === 'activity' ? 'story-tabs__item--active' : ''}}" data-type="activity" hover-class="story-tabs__item--pressed" hover-stay-time="80" bindtap="selectType">{{labels.activity}}</button>
   </view>
 
   <view wx:if="{{items.length}}" class="story-list">
-    <button wx:for="{{items}}" wx:key="id" class="story-card" data-id="{{item.id}}" bindtap="openItem">
+    <button wx:for="{{items}}" wx:key="id" class="story-card" data-id="{{item.id}}" hover-class="story-card--pressed" hover-stay-time="80" bindtap="openItem">
       <view class="story-card__top">
         <text class="story-card__tag">{{item.tag}}</text>
         <text class="story-card__arrow">↗</text>
@@ -24,12 +24,12 @@
       <text class="story-card__link">{{labels.read}} →</text>
     </button>
   </view>
-  <empty-state wx:else title="{{labels.emptyTitle}}" description="{{labels.emptyDescription}}" />
+  <empty-state wx:else title="{{labels.emptyTitle}}" description="{{labels.emptyDescription}}" seal-text="{{labels.emptySeal}}" />
 
   <view wx:if="{{selectedItem}}" class="story-reading">
     <view class="story-reading__head">
       <text class="story-card__tag">{{selectedItem.tag}}</text>
-      <button class="story-reading__close" bindtap="closeItem">{{labels.close}} ×</button>
+      <button class="story-reading__close" hover-class="story-reading__close--pressed" hover-stay-time="80" bindtap="closeItem">{{labels.close}} ×</button>
     </view>
     <text class="story-reading__title">{{selectedItem.title}}</text>
     <text class="story-reading__body">{{selectedItem.body}}</text>

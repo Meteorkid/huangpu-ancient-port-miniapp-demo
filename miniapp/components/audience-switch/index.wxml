@@ -1,0 +1,19 @@
+<view class="audience-switch {{reducedMotion ? 'audience-switch--static' : ''}}">
+  <button
+    wx:for="{{items}}"
+    wx:key="id"
+    class="audience-switch__item {{activeMode === item.id ? 'audience-switch__item--active' : ''}}"
+    data-mode="{{item.id}}"
+    aria-label="{{item.label}}，{{item.description}}"
+    aria-pressed="{{activeMode === item.id}}"
+    hover-class="audience-switch__item--pressed"
+    hover-stay-time="80"
+    bindtap="selectMode"
+  >
+    <view class="audience-switch__topline">
+      <text class="audience-switch__indicator"></text>
+      <text class="audience-switch__label">{{item.label}}</text>
+    </view>
+    <text class="audience-switch__description">{{item.description}}</text>
+  </button>
+</view>

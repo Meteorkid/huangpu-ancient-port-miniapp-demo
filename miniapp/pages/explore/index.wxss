@@ -11,11 +11,99 @@
   box-sizing: border-box;
 }
 
+.view-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  margin-top: 28rpx;
+  padding: 10rpx 10rpx 10rpx 18rpx;
+  border: 1rpx solid rgba(22, 61, 61, 0.08);
+  border-radius: 18rpx;
+  background: rgba(255, 253, 248, 0.82);
+}
+
+.view-switch__label {
+  color: #60716b;
+  font-size: 21rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.view-switch__actions {
+  display: flex;
+  gap: 6rpx;
+  padding: 5rpx;
+  border-radius: 14rpx;
+  background: #e9ece5;
+}
+
+.view-switch__button {
+  min-width: 104rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 11rpx;
+  color: #68756f;
+  font-size: 23rpx;
+  transition: color 180ms ease, background-color 180ms ease, transform 100ms ease;
+}
+
+.view-switch__button--active {
+  color: #fffdf8;
+  background: #0e3a3d;
+  box-shadow: 0 5rpx 14rpx rgba(14, 58, 61, 0.18);
+}
+
+.view-switch__button--pressed {
+  transform: scale(0.96);
+}
+
+.filter-chip {
+  transform: scale(1);
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 100ms ease;
+}
+
+.filter-chip--pressed {
+  transform: scale(0.96);
+}
+
 .heritage-list {
   display: flex;
   flex-direction: column;
   gap: 18rpx;
   margin-top: 24rpx;
+}
+
+.map-panel {
+  margin-top: 24rpx;
+}
+
+.heritage-map {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 540rpx;
+  border: 1rpx solid rgba(22, 61, 61, 0.1);
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 30rpx rgba(31, 54, 48, 0.08);
+}
+
+.map-panel__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+  margin-top: 14rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 14rpx;
+  color: #677770;
+  font-size: 21rpx;
+  line-height: 1.5;
+  background: #edf0e9;
+}
+
+.map-panel__hint-icon {
+  flex: 0 0 auto;
+  color: #a84b2b;
+  font-size: 28rpx;
 }
 
 .route-section {
@@ -29,6 +117,14 @@
   font-family: "Songti SC", STSong, serif;
   font-size: 36rpx;
   font-weight: 700;
+}
+
+.route-section__subtitle {
+  display: block;
+  margin: -10rpx 0 20rpx;
+  color: #74827c;
+  font-size: 23rpx;
+  line-height: 1.5;
 }
 
 route-timeline + route-timeline {

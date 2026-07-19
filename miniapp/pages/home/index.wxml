@@ -1,9 +1,11 @@
-<view class="page-shell home-page">
+<view class="page-shell home-page {{reducedMotion ? 'page-shell--static' : ''}}">
   <view class="hero" wx:if="{{hero}}">
+    <image wx:if="{{hero.imageUrl}}" class="hero__image" src="{{hero.imageUrl}}" mode="aspectFill" />
+    <view class="hero__shade"></view>
     <view class="hero__glow hero__glow--one"></view>
     <view class="hero__glow hero__glow--two"></view>
     <view class="hero__nav">
-      <text class="hero__brand">黄埔古港</text>
+      <text class="hero__brand">{{hero.brand}}</text>
       <language-switch language="{{language}}" bind:change="onLanguageChange" />
     </view>
     <view class="hero__content">
@@ -16,12 +18,30 @@
     </view>
   </view>
 
+  <view class="audience-panel">
+    <view class="audience-panel__head">
+      <text class="audience-panel__title">{{audiencePromptTitle}}</text>
+      <text class="audience-panel__subtitle">{{audiencePromptSubtitle}}</text>
+    </view>
+    <audience-switch
+      items="{{audiences}}"
+      active-mode="{{audienceMode}}"
+      bind:change="onAudienceChange"
+    />
+    <view wx:if="{{activeAudience}}" class="audience-panel__guidance">
+      <text class="audience-panel__guidance-mark">◎</text>
+      <text>{{activeAudience.guidance}}</text>
+    </view>
+  </view>
+
   <view class="quick-actions">
     <button
       wx:for="{{quickActions}}"
       wx:key="id"
       class="quick-action"
       data-action="{{item.id}}"
+      hover-class="quick-action--pressed"
+      hover-stay-time="80"
       bindtap="onQuickAction"
     >
       <text class="quick-action__symbol">{{item.symbol}}</text>
@@ -37,7 +57,7 @@
     <section-header
       title="{{featuredTitle}}"
       subtitle="{{featuredSubtitle}}"
-      action-text="{{language === 'en' ? 'Explore' : '查看导览'}}"
+      action-text="{{featuredActionText}}"
       bind:action="openExplore"
     />
     <view class="featured-list">
@@ -46,8 +66,8 @@
   </view>
 
   <view class="home-section" wx:if="{{route}}">
-    <section-header title="{{language === 'en' ? 'A suggested walk' : '推荐走法'}}" />
-    <route-timeline route="{{route}}" />
+    <section-header title="{{routeTitle}}" />
+    <route-timeline route="{{route}}" bind:open="openRoute" />
   </view>
 
   <view class="status-note">

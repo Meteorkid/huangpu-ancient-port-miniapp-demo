@@ -1,4 +1,4 @@
-<view class="page-shell study-page" wx:if="{{studyPage}}">
+<view class="page-shell study-page {{reducedMotion ? 'page-shell--static' : ''}}" wx:if="{{studyPage}}">
   <view class="page-head">
     <view>
       <text class="page-eyebrow">{{studyPage.eyebrow}}</text>
@@ -8,17 +8,29 @@
   </view>
   <text class="page-subtitle">{{studyPage.subtitle}}</text>
 
+  <view wx:if="{{studyPage.media.imageUrl}}" class="study-visual">
+    <image class="study-visual__image" src="{{studyPage.media.imageUrl}}" mode="aspectFill" />
+    <text class="study-visual__caption">{{studyPage.media.caption}}</text>
+  </view>
+
   <view class="progress-card">
-    <view class="progress-card__seal">学</view>
+    <view class="progress-card__seal">{{studyPage.sealText}}</view>
     <view>
-      <text class="progress-card__label">{{language === 'en' ? 'YOUR FIELD NOTES' : '你的田野记录'}}</text>
+      <text class="progress-card__label">{{studyPage.fieldNoteLabel}}</text>
       <text class="progress-card__value">{{studyPage.progress}}</text>
+    </view>
+  </view>
+
+  <view class="study-audiences">
+    <view wx:for="{{studyPage.audiences}}" wx:key="id" class="study-audiences__item {{item.active ? 'study-audiences__item--active' : ''}}">
+      <text class="study-audiences__label">{{item.label}}</text>
+      <text class="study-audiences__description">{{item.description}}</text>
     </view>
   </view>
 
   <view class="study-tip">
     <text>◎</text>
-    <text>{{language === 'en' ? 'No check-in is collected. Tasks are saved only on this device.' : '不收集打卡信息，任务状态仅保存在当前设备。'}}</text>
+    <text>{{studyPage.privacyTip}}</text>
   </view>
 
   <task-card wx:for="{{studyPage.tasks}}" wx:key="id" task="{{item}}" bind:toggle="onToggleTask" />

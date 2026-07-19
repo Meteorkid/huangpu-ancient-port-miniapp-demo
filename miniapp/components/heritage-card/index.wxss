@@ -4,6 +4,14 @@
   border-radius: 22rpx;
   background: #fffdf8;
   box-shadow: 0 10rpx 24rpx rgba(32, 52, 53, 0.05);
+  transform: translateY(0) scale(1);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 100ms ease;
+}
+
+.heritage-card--pressed {
+  border-color: rgba(168, 75, 43, 0.28);
+  box-shadow: 0 5rpx 14rpx rgba(32, 52, 53, 0.06);
+  transform: translateY(2rpx) scale(0.99);
 }
 
 .heritage-card__media {

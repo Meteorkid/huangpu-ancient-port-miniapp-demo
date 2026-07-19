@@ -1,12 +1,18 @@
-<view class="language-switch" aria-label="语言切换">
+<view class="language-switch" aria-label="{{ariaLabel}}">
   <button
     class="language-switch__item {{language === 'zh' ? 'language-switch__item--active' : ''}}"
     data-language="zh"
+    aria-pressed="{{language === 'zh'}}"
+    hover-class="language-switch__item--pressed"
+    hover-stay-time="80"
     bindtap="selectLanguage"
   >中</button>
   <button
     class="language-switch__item {{language === 'en' ? 'language-switch__item--active' : ''}}"
     data-language="en"
+    aria-pressed="{{language === 'en'}}"
+    hover-class="language-switch__item--pressed"
+    hover-stay-time="80"
     bindtap="selectLanguage"
   >EN</button>
 </view>

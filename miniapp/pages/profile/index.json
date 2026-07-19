@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "我的",
   "usingComponents": {
+    "audience-switch": "/components/audience-switch/index",
     "language-switch": "/components/language-switch/index",
     "heritage-card": "/components/heritage-card/index",
     "empty-state": "/components/empty-state/index"

@@ -21,6 +21,23 @@ button::after {
   min-height: 100vh;
   padding: 28rpx 28rpx 52rpx;
   box-sizing: border-box;
+  animation: page-reveal 260ms cubic-bezier(0.22, 0.7, 0.28, 1) both;
+}
+
+@keyframes page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10rpx);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-shell--static {
+  animation: none;
 }
 
 .page-eyebrow {
@@ -121,6 +138,7 @@ button::after {
   color: #64716c;
   font-size: 24rpx;
   background: #fffdf8;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
 .filter-chip--active {
