@@ -27,6 +27,16 @@
     <text class="trust-card__description">{{labels.statusDescription}}</text>
   </view>
 
+  <view wx:if="{{contextTitle}}" class="guide-context" aria-label="{{labels.contextLabel}}：{{contextTitle}}">
+    <view class="guide-context__copy">
+      <text class="guide-context__label">{{labels.contextLabel}}</text>
+      <text class="guide-context__title">{{contextTitle}}</text>
+    </view>
+    <button class="guide-context__clear" hover-class="guide-context__clear--pressed" bindtap="clearGuideContext">
+      {{labels.clearContext}}
+    </button>
+  </view>
+
   <view class="guide-composer">
     <view class="guide-composer__head">
       <view>
@@ -184,6 +194,112 @@
         </view>
         <text class="prompt-card__arrow">›</text>
       </button>
+    </view>
+  </view>
+
+  <view class="guide-section knowledge-library">
+    <text class="guide-section__title">{{labels.libraryTitle}}</text>
+    <text class="guide-section__subtitle">{{labels.librarySubtitle}}</text>
+
+    <view class="knowledge-search">
+      <text class="knowledge-search__symbol" aria-hidden="true">⌕</text>
+      <input
+        class="knowledge-search__input"
+        type="text"
+        value="{{knowledgeQuery}}"
+        maxlength="{{maxKnowledgeSearchLength}}"
+        confirm-type="search"
+        placeholder="{{labels.knowledgeSearchPlaceholder}}"
+        aria-label="{{labels.knowledgeSearchAriaLabel}}"
+        bindinput="onKnowledgeSearchInput"
+      />
+      <button
+        wx:if="{{knowledgeQuery}}"
+        class="knowledge-search__clear"
+        aria-label="{{labels.clearKnowledgeSearch}}"
+        hover-class="knowledge-search__clear--pressed"
+        bindtap="clearKnowledgeSearch"
+      >×</button>
+    </view>
+
+    <scroll-view
+      class="knowledge-topic-rail"
+      scroll-x="true"
+      enhanced="true"
+      enable-flex="true"
+      show-scrollbar="false"
+    >
+      <button
+        wx:for="{{knowledgeTopics}}"
+        wx:key="id"
+        class="knowledge-topic {{item.id === activeTopicId ? 'knowledge-topic--active' : ''}}"
+        data-id="{{item.id}}"
+        aria-label="{{item.ariaLabel}}"
+        hover-class="knowledge-topic--pressed"
+        bindtap="onKnowledgeTopicChange"
+      >{{item.label}}</button>
+    </scroll-view>
+
+    <view class="knowledge-result-summary" aria-live="polite">
+      <text>{{knowledgeResultCountLabel}}</text>
+      <text class="knowledge-result-summary__boundary">{{labels.knowledgeBoundaryLabel}}</text>
+    </view>
+
+    <view wx:if="{{knowledgeSearchEmpty}}" class="knowledge-empty" aria-live="polite">
+      <text class="knowledge-empty__symbol" aria-hidden="true">◎</text>
+      <text class="knowledge-empty__title">{{labels.knowledgeNoResultsTitle}}</text>
+      <text class="knowledge-empty__description">{{labels.knowledgeNoResultsDescription}}</text>
+      <button
+        wx:if="{{knowledgeQuery}}"
+        class="knowledge-empty__action"
+        hover-class="knowledge-empty__action--pressed"
+        bindtap="clearKnowledgeSearch"
+      >{{labels.clearKnowledgeSearch}}</button>
+    </view>
+    <scroll-view
+      wx:else
+      class="knowledge-rail"
+      scroll-x="true"
+      enhanced="true"
+      enable-flex="true"
+      show-scrollbar="false"
+    >
+      <button
+        wx:for="{{reviewedQuestions}}"
+        wx:key="id"
+        class="knowledge-index-card"
+        data-id="{{item.id}}"
+        aria-label="{{item.question}}"
+        hover-class="knowledge-index-card--pressed"
+        bindtap="openReviewedQuestion"
+      >
+        <view class="knowledge-index-card__meta">
+          <text class="knowledge-index-card__index">{{item.indexLabel}}</text>
+          <text class="knowledge-index-card__status">{{item.evidenceStatus === 'supported' ? labels.supported : labels.partiallySupported}}</text>
+        </view>
+        <text class="knowledge-index-card__question">{{item.question}}</text>
+        <text class="knowledge-index-card__action">{{labels.knowledgeOpenAction}}</text>
+      </button>
+    </scroll-view>
+  </view>
+
+  <view class="guide-section glossary-section">
+    <text class="guide-section__title">{{labels.glossaryTitle}}</text>
+    <text class="guide-section__subtitle">{{labels.glossarySubtitle}}</text>
+    <view class="glossary-list">
+      <view
+        wx:for="{{glossary}}"
+        wx:key="id"
+        class="glossary-card"
+        aria-label="{{item.label}}。{{item.definition}} {{item.sourceCountLabel}}"
+      >
+        <view class="glossary-card__head">
+          <text class="glossary-card__index">{{index + 1}}</text>
+          <text class="glossary-card__term">{{item.label}}</text>
+        </view>
+        <text class="glossary-card__definition">{{item.definition}}</text>
+        <text class="glossary-card__sources">{{item.sourceCountLabel}}</text>
+      </view>
     </view>
   </view>
 

@@ -174,7 +174,7 @@ function startGuideRequest(options = {}, dependencies = {}) {
     audienceMode: payload.audienceMode
   });
   const refusalReason = classifyQuestion(validation.question);
-  if (refusalReason === 'prompt_injection' || refusalReason === 'out_of_scope') {
+  if (refusalReason === 'prompt_injection' || (refusalReason === 'out_of_scope' && !localAnswer)) {
     return {
       clientRequestId,
       promise: Promise.resolve(createRefusal(payload, refusalReason)),

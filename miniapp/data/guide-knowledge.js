@@ -1,3 +1,6 @@
+const { additionalKnowledgeEntries } = require('./guide-knowledge-additions');
+const { expandedKnowledgeEntries } = require('./guide-knowledge-expansion');
+
 const sourceCatalog = {
   'source-heritage-inventory': {
     id: 'source-heritage-inventory',
@@ -120,9 +123,10 @@ const sourceCatalog = {
   }
 };
 
-const knowledgeEntries = [
+const baseKnowledgeEntries = [
   {
     id: 'why-ships-anchored',
+    topicId: 'port',
     question: {
       zh: '外国商船为什么停泊在黄埔？',
       en: 'Why did foreign ships anchor at Huangpu?'
@@ -169,6 +173,7 @@ const knowledgeEntries = [
   },
   {
     id: 'customs-registration',
+    topicId: 'trade',
     question: {
       zh: '清代海关如何查验货物？',
       en: 'How did Qing customs inspect goods?'
@@ -218,6 +223,7 @@ const knowledgeEntries = [
   },
   {
     id: 'canton-system',
+    topicId: 'trade',
     question: {
       zh: '“一口通商”和黄埔古港是什么关系？',
       en: 'How was the 1757 single-port trade restriction connected with Ancient Huangpu Port?'
@@ -264,6 +270,7 @@ const knowledgeEntries = [
   },
   {
     id: 'memorial-hall-original',
+    topicId: 'architecture',
     question: {
       zh: '粤海第一关纪念馆是清代原建筑吗？',
       en: 'Is Yuehai First Customs Memorial Hall an original Qing building?'
@@ -310,6 +317,7 @@ const knowledgeEntries = [
   },
   {
     id: 'port-location',
+    topicId: 'port',
     question: {
       zh: '黄埔古港在哪里？',
       en: 'Where is Ancient Huangpu Port?'
@@ -356,6 +364,7 @@ const knowledgeEntries = [
   },
   {
     id: 'port-village',
+    topicId: 'village',
     question: {
       zh: '港口贸易怎样影响黄埔村？',
       en: 'How did port trade shape Huangpu Village?'
@@ -403,6 +412,12 @@ const knowledgeEntries = [
     aiCitationAllowed: true,
     version: '2026-07-19'
   }
+];
+
+const knowledgeEntries = [
+  ...baseKnowledgeEntries,
+  ...additionalKnowledgeEntries,
+  ...expandedKnowledgeEntries
 ];
 
 module.exports = {

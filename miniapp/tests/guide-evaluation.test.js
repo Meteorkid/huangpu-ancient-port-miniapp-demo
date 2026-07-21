@@ -15,7 +15,7 @@ test('双语审核问题的正式回答来源展示率为 100%', async () => {
     audienceMode: item.language === 'en' ? 'international' : 'visitor'
   }).promise));
 
-  assert.equal(results.length, 12);
+  assert.equal(results.length, 60);
   assert.equal(results.every((result) => result.outcome === 'answered'), true);
   assert.equal(results.every((result) => result.sourceRefs.length > 0), true);
   assert.equal(results.every((result) => result.sourceRefs.every((source) => source.title && source.publisher)), true);

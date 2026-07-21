@@ -1,12 +1,24 @@
 # Guide API Contract
 
-本文档定义黄埔古港小程序阶段 2 的远端文字导览接口。当前 Demo 默认使用本地来源核查知识，`config/guide-api-config.js` 中的远端开关保持关闭；部署自有 HTTPS 网关并完成微信 request 合法域名配置后才能启用。
+本文档定义黄埔古港小程序文字导览的数据边界与远端接口。当前 Demo 默认使用 30 条来源核查知识、6 个浏览主题和 8 个双语术语，`config/guide-api-config.js` 中的远端开关保持关闭；部署自有 HTTPS 网关并完成微信 request 合法域名配置后才能启用。
+
+## 本地内容发布门槛
+
+- 知识单元必须同时满足 `publicationStatus: published`、`reviewStatus: source-checked` 与 `aiCitationAllowed: true`。
+- 每条知识必须归入允许的主题；缺失或伪造主题 ID 时停止发布。
+- 问题、回答、核心知识点和三类受众提示必须具备完整中英文；追问只能引用当前知识库中存在的条目。
+- 问题和别名在 Unicode 规范化后不得与其他条目冲突；发生碰撞时相关条目全部停止发布。
+- 来源 ID 不得重复；来源必须已登记为 `citation-only`，并通过 HTTPS、机构、标题与权利字段校验。
+- `services/guide-knowledge-publication-service.js` 采用失败关闭策略：任一门槛不满足时，整条知识不进入本地问答。
+- `services/guide-glossary-service.js` 只发布具有双语定义和有效来源的统一术语。
+- `services/guide-knowledge-discovery-service.js` 只搜索和筛选已发布问题；模糊关键词不会直接触发回答或生成新结论，用户点击问题后仍通过知识 ID 精确读取审核内容。
 
 ## 安全边界
 
 - 小程序包只保存公开的 API Base URL，不保存模型 Key、AppSecret、供应商 Token 或长期签名密钥。
 - 接口按匿名、单轮、非流式方式工作，不上传历史对话。
 - 小程序不自动附加 OpenID、姓名、学校、班级、设备信息或精确位置；问题正文由用户输入，界面必须提示不要填写个人信息。
+- 从景点详情进入导览时只传递经内容服务验证的 `placeId`；不传坐标、访问轨迹或未登记页面参数。
 - 服务端只检索 `published + aiCitationAllowed` 的知识单元，来源信息由知识库关联，不接受模型自行生成的 URL。
 - 客户端完成整条响应校验后才显示答案；校验失败时不显示模型原文。
 

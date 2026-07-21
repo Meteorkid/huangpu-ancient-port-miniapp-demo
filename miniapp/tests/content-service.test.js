@@ -161,10 +161,36 @@ test('智慧导览公开本地知识边界并提供可靠的双语入口', () =>
   assert.equal(page.prompts[0].target, 'why-ships-anchored');
   assert.equal(page.prompts[0].action, 'question');
   assert.equal(page.prompts[0].ariaLabel.includes(page.prompts[0].description), true);
-  assert.equal(page.reviewedQuestionCount, 6);
+  assert.equal(page.reviewedQuestionCount, 30);
+  assert.equal(page.glossary.length, 8);
+  assert.equal(page.glossary[0].id, 'canton-system');
+  assert.match(page.labels.glossaryTitle, /Key terms/i);
+  assert.equal(page.reviewedQuestions.length, 30);
+  assert.equal(page.reviewedQuestions.every((item) => item.id && item.question), true);
+  assert.match(page.labels.libraryTitle, /Reviewed question library/i);
   assert.equal(page.maxQuestionLength, 300);
+  assert.match(page.labels.statusDescription, /30 bilingual local knowledge entries/i);
   assert.match(page.labels.statusDescription, /exact reviewed match/i);
   assert.match(page.labels.composerStatus, /does not automatically add your name, school, precise location, or chat history/i);
+});
+
+test('智慧导览知识发现可组合主题与关键词且非法条件安全回退', () => {
+  const filtered = contentService.getGuideKnowledgeDiscovery('en', {
+    topicId: 'trade',
+    query: 'fan'
+  });
+  const fallback = contentService.getGuideKnowledgeDiscovery('zh', {
+    topicId: '../invalid',
+    query: 42
+  });
+
+  assert.equal(filtered.activeTopicId, 'trade');
+  assert.equal(filtered.reviewedQuestions.some((item) => item.id === 'export-fans'), true);
+  assert.equal(filtered.reviewedQuestions.every((item) => item.topicId === 'trade'), true);
+  assert.match(filtered.knowledgeResultCountLabel, /results/i);
+  assert.equal(fallback.activeTopicId, 'all');
+  assert.equal(fallback.knowledgeQuery, '');
+  assert.equal(fallback.reviewedQuestions.length, 30);
 });
 
 test('路线详情根据进度标记当前、完成与锁定检查点', () => {

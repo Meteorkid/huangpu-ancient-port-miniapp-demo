@@ -12,6 +12,18 @@ Page({
     audiences: [],
     activeAudience: null,
     prompts: [],
+    reviewedQuestions: [],
+    glossary: [],
+    knowledgeTopics: [],
+    activeTopicId: 'all',
+    knowledgeQuery: '',
+    maxKnowledgeSearchLength: 60,
+    knowledgeResultCount: 0,
+    knowledgeResultCountLabel: '',
+    knowledgeSearchEmpty: false,
+    placeId: '',
+    routeId: '',
+    contextTitle: '',
     maxQuestionLength: 300,
     reviewedQuestionCount: 0,
     questionCountLabel: '',
@@ -32,6 +44,7 @@ Page({
 
   onShow() {
     this.syncPreferences();
+    this.consumePendingContext();
     this.resumeRetryCooldown();
   },
 
@@ -97,10 +110,40 @@ Page({
 
   renderPage() {
     navigationService.applyNavigationLanguage(this.data.language, 'guide');
+    const contextPlace = this.data.placeId
+      ? contentService.getHeritageDetailPage(this.data.placeId, this.data.language).heritage
+      : null;
+    const pageContent = contentService.getGuidePage(this.data.language, this.data.audienceMode);
+    const knowledgeDiscovery = contentService.getGuideKnowledgeDiscovery(this.data.language, {
+      topicId: this.data.activeTopicId,
+      query: this.data.knowledgeQuery
+    });
     this.setData({
-      ...contentService.getGuidePage(this.data.language, this.data.audienceMode),
+      ...pageContent,
+      ...knowledgeDiscovery,
+      placeId: contextPlace ? contextPlace.id : '',
+      contextTitle: contextPlace ? contextPlace.title : '',
       hasRendered: true
     });
+  },
+
+  consumePendingContext() {
+    const app = getApp();
+    const globalData = app && app.globalData;
+    const pending = globalData && globalData.pendingGuideContext;
+    if (!pending) {
+      return;
+    }
+    delete globalData.pendingGuideContext;
+
+    const place = contentService.getHeritageDetailPage(pending.placeId, this.data.language).heritage;
+    if (!place) {
+      return;
+    }
+    if (place.id !== this.data.placeId) {
+      this.clearGuideSession();
+    }
+    this.setData({ placeId: place.id, routeId: '', contextTitle: place.title });
   },
 
   onQuestionInput(event) {
@@ -176,7 +219,9 @@ Page({
       knowledgeId,
       clientRequestId,
       language: this.data.language,
-      audienceMode: this.data.audienceMode
+      audienceMode: this.data.audienceMode,
+      placeId: this.data.placeId,
+      routeId: this.data.routeId
     });
     this.lastQuestion = {
       question: validation.question,
@@ -380,6 +425,11 @@ Page({
     });
   },
 
+  clearGuideContext() {
+    this.clearGuideSession();
+    this.setData({ placeId: '', routeId: '', contextTitle: '' });
+  },
+
   cancelActiveRequest() {
     if (this.activeRequest && typeof this.activeRequest.abort === 'function') {
       this.activeRequest.abort();
@@ -409,5 +459,37 @@ Page({
       }
       wx.switchTab({ url });
     }
+  },
+
+  openReviewedQuestion(event) {
+    const knowledgeId = event.currentTarget.dataset.id;
+    const item = this.data.reviewedQuestions.find((question) => question.id === knowledgeId);
+    if (!item) {
+      return;
+    }
+    this.setData({ question: item.question }, () => this.startQuestion(item.question, item.id));
+  },
+
+  refreshKnowledgeDiscovery(topicId, query) {
+    this.setData(contentService.getGuideKnowledgeDiscovery(this.data.language, {
+      topicId,
+      query
+    }));
+  },
+
+  onKnowledgeTopicChange(event) {
+    const topicId = event.currentTarget.dataset.id;
+    if (!this.data.knowledgeTopics.some((topic) => topic.id === topicId)) {
+      return;
+    }
+    this.refreshKnowledgeDiscovery(topicId, this.data.knowledgeQuery);
+  },
+
+  onKnowledgeSearchInput(event) {
+    this.refreshKnowledgeDiscovery(this.data.activeTopicId, event.detail.value);
+  },
+
+  clearKnowledgeSearch() {
+    this.refreshKnowledgeDiscovery(this.data.activeTopicId, '');
   }
 });

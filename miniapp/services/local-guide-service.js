@@ -1,25 +1,17 @@
 const { knowledgeEntries, sourceCatalog } = require('../data/guide-knowledge');
 const { getLocalized } = require('../utils/i18n');
+const { normalizeGuideQuestion } = require('../utils/guide-question-normalizer');
+const publicationService = require('./guide-knowledge-publication-service');
 
-function normalizeQuestion(value) {
-  if (typeof value !== 'string') {
-    return '';
-  }
-
-  const normalized = typeof value.normalize === 'function' ? value.normalize('NFKC') : value;
-  return normalized
-    .toLocaleLowerCase()
-    .replace(/[\s?？!！。.,，'"“”‘’：:；;()（）\-—_]+/g, '');
-}
+const normalizeQuestion = normalizeGuideQuestion;
+const publishedEntries = publicationService.auditKnowledgeCatalog({
+  entries: knowledgeEntries,
+  sources: sourceCatalog
+}).publishableEntries;
+const publishedEntrySet = new Set(publishedEntries);
 
 function isPublishedEntry(entry) {
-  return entry
-    && entry.publicationStatus === 'published'
-    && entry.reviewStatus === 'source-checked'
-    && entry.aiCitationAllowed === true
-    && Array.isArray(entry.sourceIds)
-    && entry.sourceIds.length > 0
-    && entry.sourceIds.every((sourceId) => Boolean(sourceCatalog[sourceId]));
+  return publishedEntrySet.has(entry);
 }
 
 function findEntryById(knowledgeId) {
@@ -27,7 +19,7 @@ function findEntryById(knowledgeId) {
     return null;
   }
 
-  return knowledgeEntries.find((entry) => entry.id === knowledgeId && isPublishedEntry(entry)) || null;
+  return publishedEntries.find((entry) => entry.id === knowledgeId) || null;
 }
 
 function findEntryByQuestion(question) {
@@ -36,11 +28,7 @@ function findEntryByQuestion(question) {
     return null;
   }
 
-  return knowledgeEntries.find((entry) => {
-    if (!isPublishedEntry(entry)) {
-      return false;
-    }
-
+  return publishedEntries.find((entry) => {
     const candidates = [
       entry.question.zh,
       entry.question.en,
@@ -99,8 +87,7 @@ function getLocalAnswer(options = {}) {
 
 function listReviewedQuestions(language = 'zh') {
   const safeLanguage = language === 'en' ? 'en' : 'zh';
-  return knowledgeEntries
-    .filter(isPublishedEntry)
+  return publishedEntries
     .map((entry) => ({
       id: entry.id,
       question: getLocalized(entry.question, safeLanguage),

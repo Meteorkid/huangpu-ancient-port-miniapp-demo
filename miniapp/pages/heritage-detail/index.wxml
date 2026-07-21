@@ -62,6 +62,19 @@
         >{{labels.openLandmarkGuide}}</button>
       </view>
 
+      <view class="landmark-entry smart-guide-entry">
+        <view class="landmark-entry__mark">✦</view>
+        <view class="landmark-entry__copy">
+          <text class="landmark-entry__title">{{labels.smartGuide}}</text>
+          <text class="landmark-entry__description">{{labels.smartGuideDescription}}</text>
+        </view>
+        <button
+          class="landmark-entry__button"
+          hover-class="landmark-entry__button--pressed"
+          bindtap="openSmartGuide"
+        >{{labels.openSmartGuide}}</button>
+      </view>
+
       <view wx:if="{{galleryUrls.length}}" class="detail-gallery">
         <text class="detail-section-title">{{labels.gallery}}</text>
         <scroll-view scroll-x class="detail-gallery__scroll" show-scrollbar="false">

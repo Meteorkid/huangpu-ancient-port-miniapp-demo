@@ -193,6 +193,16 @@
   transform: scale(0.98);
 }
 
+.smart-guide-entry {
+  border-color: rgba(168, 75, 43, 0.18);
+  background: linear-gradient(145deg, #fff8ed, #f4eadc);
+}
+
+.smart-guide-entry .landmark-entry__mark {
+  color: #a84b2b;
+  border-color: rgba(168, 75, 43, 0.28);
+}
+
 .detail-meta__label {
   display: block;
   margin-bottom: 2rpx;

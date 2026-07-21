@@ -5,8 +5,11 @@ const { knowledgeEntries, sourceCatalog } = require('../data/guide-knowledge');
 const localGuideService = require('../services/local-guide-service');
 const mediaAssetService = require('../services/media-asset-service');
 
-test('本地知识包含 6 条双语、已发布且可引用的来源核查内容', () => {
-  assert.equal(knowledgeEntries.length, 6);
+test('本地知识包含 30 条双语、已发布且可引用的来源核查内容', () => {
+  assert.equal(knowledgeEntries.length, 30);
+  assert.equal(knowledgeEntries.some((entry) => entry.id === 'heritage-inventory-scope'), true);
+  assert.equal(knowledgeEntries.some((entry) => entry.id === 'fengpu-legend'), true);
+  assert.equal(knowledgeEntries.some((entry) => entry.id === 'traditional-residence-details'), true);
   assert.equal(new Set(knowledgeEntries.map((entry) => entry.id)).size, knowledgeEntries.length);
 
   knowledgeEntries.forEach((entry) => {

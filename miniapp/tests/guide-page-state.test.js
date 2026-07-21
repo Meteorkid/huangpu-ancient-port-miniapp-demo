@@ -14,7 +14,8 @@ global.wx = {
   showToast() {},
   setClipboardData() {}
 };
-global.getApp = () => ({ globalData: {} });
+const globalApp = { globalData: {} };
+global.getApp = () => globalApp;
 
 let pageDefinition = null;
 global.Page = (definition) => {
@@ -133,4 +134,62 @@ test('可重试错误后直接点击顶部提交仍复用原请求 ID', () => {
     'port-location',
     'cq_retry_1234567890'
   ]);
+});
+
+test('审核知识索引只允许打开当前内容服务返回的问题', () => {
+  storage.clear();
+  const page = createPage();
+  let capturedArguments = null;
+  page.startQuestion = (...args) => {
+    capturedArguments = args;
+  };
+
+  page.openReviewedQuestion({ currentTarget: { dataset: { id: 'export-fans' } } });
+  assert.deepEqual(capturedArguments, [
+    '为什么外销扇适合用来理解广州贸易？',
+    'export-fans'
+  ]);
+
+  capturedArguments = null;
+  page.openReviewedQuestion({ currentTarget: { dataset: { id: '../unknown' } } });
+  assert.equal(capturedArguments, null);
+});
+
+test('从景点详情进入时只接收内容服务可识别的点位上下文', () => {
+  storage.clear();
+  globalApp.globalData.pendingGuideContext = { placeId: 'yuehai-customs' };
+  const page = createPage();
+
+  page.onShow();
+
+  assert.equal(page.data.placeId, 'yuehai-customs');
+  assert.equal(page.data.contextTitle, '粤海第一关纪念馆');
+  assert.equal(globalApp.globalData.pendingGuideContext, undefined);
+
+  globalApp.globalData.pendingGuideContext = { placeId: '../invalid' };
+  page.onShow();
+  assert.equal(page.data.placeId, 'yuehai-customs');
+  assert.equal(globalApp.globalData.pendingGuideContext, undefined);
+});
+
+test('知识主题与关键词在页面内组合筛选并可独立清除', () => {
+  storage.clear();
+  const page = createPage();
+
+  page.onKnowledgeTopicChange({ currentTarget: { dataset: { id: 'trade' } } });
+  assert.equal(page.data.activeTopicId, 'trade');
+  assert.equal(page.data.reviewedQuestions.every((item) => item.topicId === 'trade'), true);
+
+  page.onKnowledgeSearchInput({ detail: { value: 'fan' } });
+  assert.equal(page.data.knowledgeQuery, 'fan');
+  assert.equal(page.data.reviewedQuestions.some((item) => item.id === 'export-fans'), true);
+  assert.equal(page.data.reviewedQuestions.every((item) => item.topicId === 'trade'), true);
+
+  page.onKnowledgeTopicChange({ currentTarget: { dataset: { id: '../invalid' } } });
+  assert.equal(page.data.activeTopicId, 'trade');
+
+  page.clearKnowledgeSearch();
+  assert.equal(page.data.knowledgeQuery, '');
+  assert.equal(page.data.activeTopicId, 'trade');
+  assert.equal(page.data.knowledgeResultCount > 1, true);
 });

@@ -133,5 +133,17 @@ Page({
     wx.navigateTo({
       url: `/pages/landmark-guide/index?placeId=${encodeURIComponent(this.data.heritageId)}`
     });
+  },
+
+  openSmartGuide() {
+    if (!this.data.heritage) {
+      return;
+    }
+    const app = getApp();
+    if (!app || !app.globalData) {
+      return;
+    }
+    app.globalData.pendingGuideContext = { placeId: this.data.heritageId };
+    wx.switchTab({ url: '/pages/guide/index' });
   }
 });

@@ -2,7 +2,8 @@ const heritageItems = require('../data/heritage');
 const studyTasks = require('../data/study');
 const stories = require('../data/stories');
 const routeService = require('./route-service');
-const localGuideService = require('./local-guide-service');
+const guideGlossaryService = require('./guide-glossary-service');
+const guideKnowledgeDiscoveryService = require('./guide-knowledge-discovery-service');
 const landmarkGuideService = require('./landmark-guide-service');
 const modelAssetService = require('./model-asset-service');
 const mediaAssetService = require('./media-asset-service');
@@ -88,6 +89,28 @@ const guidePageContent = {
   },
   promptTitle: { zh: '你想先了解什么？', en: 'What would you like to explore first?' },
   promptSubtitle: { zh: '问题卡直接检索审核知识；路线与研学卡仍进入对应页面。', en: 'Question cards search reviewed knowledge; route and study cards open their dedicated pages.' },
+  glossaryTitle: { zh: '核心双语术语', en: 'Key terms' },
+  glossarySubtitle: {
+    zh: '先统一概念，再理解港口、制度与村落之间的关系。',
+    en: 'Align the vocabulary before connecting port, institutions, and village life.'
+  },
+  libraryTitle: { zh: '审核知识索引', en: 'Reviewed question library' },
+  librarySubtitle: {
+    zh: '搜索或按主题缩小范围，点击审核问题后查看回答、证据边界与来源。',
+    en: 'Search or filter by topic, then tap a reviewed question to see its answer, evidence boundary, and sources.'
+  },
+  knowledgeSearchPlaceholder: { zh: '搜索审核问题或术语', en: 'Search reviewed questions or terms' },
+  knowledgeSearchAriaLabel: { zh: '搜索审核知识索引', en: 'Search the reviewed knowledge library' },
+  clearKnowledgeSearch: { zh: '清除搜索', en: 'Clear search' },
+  knowledgeBoundaryLabel: { zh: '来源优先索引', en: 'SOURCE-FIRST INDEX' },
+  knowledgeOpenAction: { zh: '查看回答 ↗', en: 'ASK ↗' },
+  knowledgeNoResultsTitle: { zh: '没有匹配的审核问题', en: 'No reviewed question matches' },
+  knowledgeNoResultsDescription: {
+    zh: '尝试缩短关键词、切换主题或清除搜索。这里不会根据模糊输入生成新结论。',
+    en: 'Shorten the query, change topic, or clear the search. The library does not generate a new claim from a fuzzy input.'
+  },
+  contextLabel: { zh: '当前点位', en: 'CURRENT PLACE' },
+  clearContext: { zh: '清除点位', en: 'Clear place' },
   modeTitle: { zh: '按你的身份调整引导', en: 'Tailor the guidance to your role' },
   composerTitle: { zh: '向导览提问', en: 'Ask the guide' },
   composerPlaceholder: { zh: '例如：黄埔古港在哪里？', en: 'For example: Where is Ancient Huangpu Port?' },
@@ -215,6 +238,12 @@ const routeDetailContent = {
   arrivalHint: { zh: '到达提示', en: 'ARRIVAL CHECK' },
   openPlace: { zh: '查看点位详情', en: 'Open place details' },
   openLandmarkGuide: { zh: '打开地标罗盘', en: 'Open landmark compass' },
+  smartGuide: { zh: '智慧导览', en: 'Smart guide' },
+  smartGuideDescription: {
+    zh: '带着当前景点进入审核知识问答，不上传位置坐标。',
+    en: 'Ask source-checked questions with this place as context. No location coordinates are uploaded.'
+  },
+  openSmartGuide: { zh: '向智慧导览提问', en: 'Ask the smart guide' },
   confirmArrival: { zh: '手动确认到达', en: 'Mark as arrived' },
   reached: { zh: '已到达', en: 'Arrived' },
   current: { zh: '当前检查点', en: 'Current checkpoint' },
@@ -931,11 +960,49 @@ function getLanguageSwitchContent(language = 'zh') {
   };
 }
 
+function getGuideKnowledgeDiscovery(language = 'zh', options = {}) {
+  const safeLanguage = language === 'en' ? 'en' : 'zh';
+  const activeTopicId = guideKnowledgeDiscoveryService.resolveKnowledgeTopicId(options.topicId);
+  const knowledgeQuery = guideKnowledgeDiscoveryService.sanitizeSearchQuery(options.query);
+  const reviewedQuestions = guideKnowledgeDiscoveryService.searchReviewedQuestions({
+    language: safeLanguage,
+    topicId: activeTopicId,
+    query: knowledgeQuery
+  }).map((item, index) => ({
+    ...item,
+    indexLabel: String(index + 1).padStart(2, '0')
+  }));
+  const knowledgeResultCount = reviewedQuestions.length;
+  return {
+    knowledgeTopics: guideKnowledgeDiscoveryService.listKnowledgeTopics(safeLanguage),
+    activeTopicId,
+    knowledgeQuery,
+    maxKnowledgeSearchLength: guideKnowledgeDiscoveryService.MAX_SEARCH_LENGTH,
+    knowledgeResultCount,
+    knowledgeResultCountLabel: safeLanguage === 'en'
+      ? `${knowledgeResultCount} ${knowledgeResultCount === 1 ? 'result' : 'results'}`
+      : `找到 ${knowledgeResultCount} 条审核问题`,
+    knowledgeSearchEmpty: knowledgeResultCount === 0,
+    reviewedQuestions
+  };
+}
+
 function getGuidePage(language = 'zh', audienceMode = 'visitor') {
   const safeLanguage = language === 'en' ? 'en' : 'zh';
-  const reviewedQuestionCount = localGuideService.listReviewedQuestions(safeLanguage).length;
+  const knowledgeDiscovery = getGuideKnowledgeDiscovery(safeLanguage);
+  const reviewedQuestionCount = knowledgeDiscovery.reviewedQuestions.length;
+  const labels = localizeFields(guidePageContent, safeLanguage);
+  labels.statusDescription = safeLanguage === 'en'
+    ? `This version uses ${reviewedQuestionCount} bilingual local knowledge entries. It shows an answer and every source only for an exact reviewed match; other questions receive a clear evidence boundary. The remote AI endpoint is off by default.`
+    : `当前使用 ${reviewedQuestionCount} 条双语本地知识；只有精确命中审核问题才展示答案与全部来源，其他问题会明确说明资料边界。远端 AI 接口默认关闭。`;
+  const glossary = guideGlossaryService.listPublishedTerms(safeLanguage).map((term) => ({
+    ...term,
+    sourceCountLabel: safeLanguage === 'en'
+      ? `${term.sourceRefs.length} ${term.sourceRefs.length === 1 ? 'source' : 'sources'}`
+      : `关联 ${term.sourceRefs.length} 条来源`
+  }));
   return {
-    labels: localizeFields(guidePageContent, safeLanguage),
+    labels,
     audiences: getAudienceOptions(safeLanguage, audienceMode),
     activeAudience: getActiveAudience(safeLanguage, audienceMode),
     maxQuestionLength: guideApiConfig.maxQuestionLength,
@@ -943,6 +1010,8 @@ function getGuidePage(language = 'zh', audienceMode = 'visitor') {
     questionCountLabel: safeLanguage === 'en'
       ? `${reviewedQuestionCount} reviewed entries`
       : `${reviewedQuestionCount} 条审核知识`,
+    ...knowledgeDiscovery,
+    glossary,
     prompts: guidePrompts.map((item) => ({
       id: item.id,
       symbol: item.symbol,
@@ -1071,6 +1140,7 @@ module.exports = {
   getLandmarkGuidePage,
   getLandmarkNavigationView,
   getHomeContent,
+  getGuideKnowledgeDiscovery,
   getGuidePage,
   getLanguageSwitchContent,
   getProfilePage,
