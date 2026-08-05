@@ -10,6 +10,11 @@ const mediaAssetService = require('../services/media-asset-service');
 
 function listFiles(directory, root = directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    // 外置卷（exFAT/SMB）会为每个文件生成 AppleDouble 元数据副本，例如 ._cover.jpg。
+    // 它们不是可展示媒体、已被 .gitignore 排除，扫描时跳过以免审计假失败。
+    if (entry.name.startsWith('._')) {
+      return [];
+    }
     const absolutePath = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       return entry.name === 'node_modules' ? [] : listFiles(absolutePath, root);
@@ -65,4 +70,28 @@ test('运行时代码不硬编码媒体 URL 或静态媒体 src', () => {
   });
 
   assert.deepEqual(violations, []);
+});
+
+test('内容引用的图片资源都能通过授权解析且文件存在', () => {
+  const miniappRoot = path.resolve(__dirname, '..');
+  const referencedIds = heritageItems.flatMap((item) => [item.imageAssetId, ...item.galleryAssetIds])
+    .filter(Boolean);
+  const unresolved = [];
+
+  assert.notEqual(referencedIds.length, 0);
+  referencedIds.forEach((assetId) => {
+    const asset = mediaAssetService.resolveMediaAsset(assetId, {
+      expectedType: 'image',
+      intendedUse: 'miniapp'
+    });
+    if (!asset) {
+      unresolved.push({ assetId, reason: 'not-approved' });
+      return;
+    }
+    if (!fs.existsSync(path.join(miniappRoot, asset.pathOrUrl.replace(/^\//, '')))) {
+      unresolved.push({ assetId, reason: 'file-missing' });
+    }
+  });
+
+  assert.deepEqual(unresolved, []);
 });

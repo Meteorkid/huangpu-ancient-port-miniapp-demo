@@ -4,7 +4,8 @@
 
 - 当前目录是小程序根目录，应直接导入微信开发者工具。
 - 使用原生微信小程序语法（WXML、WXSS、JavaScript），不额外引入框架或构建依赖。
-- 图片暂以占位样式展示；内容数据只维护 `imageAssetId` 与 `galleryAssetIds`，页面所需的 `imageUrl` 与 `gallery` 统一由内容服务解析。
+- 已授权图片存放于 `assets/approved/`；尚未配图的点位继续使用占位样式。内容数据只维护 `imageAssetId` 与 `galleryAssetIds`，页面所需的 `imageUrl` 与 `gallery` 统一由内容服务解析。
+- 相机原图入库前必须剥离 EXIF（含 GPS）并把 EXIF 方向烧进像素，主图长边 900、画廊长边 720，以守住小程序主包 2 MB 上限。
 
 ## 内容与代码
 

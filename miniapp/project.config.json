@@ -1,11 +1,41 @@
 {
   "description": "黄埔古港双语文化展示与研学 Demo",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "glob",
+        "value": "**/._*"
+      },
+      {
+        "type": "glob",
+        "value": "**/.DS_Store"
+      },
+      {
+        "type": "folder",
+        "value": "tests"
+      },
+      {
+        "type": "folder",
+        "value": "docs"
+      },
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "file",
+        "value": "AGENTS.md"
+      }
+    ],
     "include": []
   },
+  "scripts": {
+    "beforeCompile": "node scripts/clean-package.js",
+    "beforePreview": "node scripts/clean-package.js",
+    "beforeUpload": "node scripts/clean-package.js"
+  },
   "setting": {
-    "urlCheck": false,
+    "urlCheck": true,
     "es6": true,
     "enhance": true,
     "postcss": true,
@@ -32,7 +62,7 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.15.2",
-  "appid": "touristappid",
+  "appid": "wx1e6ae1175917d34d",
   "projectname": "huangpu-ancient-port-demo",
   "miniprogramRoot": "./",
   "simulatorPluginLibVersion": {},

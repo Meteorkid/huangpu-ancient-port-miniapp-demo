@@ -113,7 +113,7 @@
 
 .progress-card__percent {
   color: #173c3c;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 38rpx;
   font-weight: 700;
 }
@@ -293,7 +293,7 @@
 .checkpoint__title {
   margin-top: 8rpx;
   color: #234141;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 30rpx;
   font-weight: 700;
   line-height: 1.35;
@@ -301,7 +301,7 @@
 
 .checkpoint__description {
   margin-top: 10rpx;
-  color: #6d7c77;
+  color: #62706b;
   font-size: 23rpx;
   line-height: 1.58;
 }

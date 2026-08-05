@@ -26,30 +26,40 @@
     "getLocation"
   ],
   "tabBar": {
-    "color": "#7D8178",
+    "color": "#6C6F67",
     "selectedColor": "#A84B2B",
     "backgroundColor": "#FFFCF6",
     "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/home/index",
-        "text": "首页"
+        "text": "首页",
+        "iconPath": "assets/approved/tabbar/home.png",
+        "selectedIconPath": "assets/approved/tabbar/home-active.png"
       },
       {
         "pagePath": "pages/explore/index",
-        "text": "游古港"
+        "text": "游古港",
+        "iconPath": "assets/approved/tabbar/explore.png",
+        "selectedIconPath": "assets/approved/tabbar/explore-active.png"
       },
       {
         "pagePath": "pages/guide/index",
-        "text": "智慧导览"
+        "text": "智慧导览",
+        "iconPath": "assets/approved/tabbar/guide.png",
+        "selectedIconPath": "assets/approved/tabbar/guide-active.png"
       },
       {
         "pagePath": "pages/study/index",
-        "text": "研学行"
+        "text": "研学行",
+        "iconPath": "assets/approved/tabbar/study.png",
+        "selectedIconPath": "assets/approved/tabbar/study-active.png"
       },
       {
         "pagePath": "pages/profile/index",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/approved/tabbar/profile.png",
+        "selectedIconPath": "assets/approved/tabbar/profile-active.png"
       }
     ]
   },

@@ -237,7 +237,7 @@
 .guide-composer__title {
   margin-top: 8rpx;
   color: #173c3c;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 34rpx;
   font-weight: 700;
 }
@@ -299,9 +299,13 @@
   transition: transform 100ms ease, opacity 160ms ease;
 }
 
-.guide-composer__send[disabled] {
-  color: rgba(255, 253, 248, 0.72);
-  background: #91a29d;
+/* WXSS 不支持属性选择器，[disabled] 永远不会命中，禁用态必须用条件 class 实现；
+   微信原生 button[disabled] 的灰底灰字只有约 2:1，会让按钮几乎不可见。
+   #5c7470 上的米白字实测 4.93:1，满足 WCAG AA。 */
+.guide-composer__send--disabled {
+  color: #fffdf8;
+  background: #5c7470;
+  opacity: 1;
 }
 
 .guide-composer__send--pressed {
@@ -359,7 +363,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: #6c7975;
+  color: #636f6c;
   font-size: 34rpx;
   line-height: 1;
   background: #edf1eb;
@@ -414,7 +418,7 @@
   justify-content: space-between;
   gap: 16rpx;
   margin-top: 20rpx;
-  color: #6c7975;
+  color: #636f6c;
   font-size: 19rpx;
 }
 
@@ -457,7 +461,7 @@
 
 .knowledge-empty__description {
   margin-top: 10rpx;
-  color: #6c7975;
+  color: #636f6c;
   font-size: 21rpx;
   line-height: 1.6;
 }
@@ -543,7 +547,7 @@
 .knowledge-index-card__question {
   margin-top: 24rpx;
   color: #173c3c;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 29rpx;
   font-weight: 700;
   line-height: 1.5;
@@ -897,7 +901,7 @@
 
 .source-card__publisher {
   margin-top: 6rpx;
-  color: #7a8782;
+  color: #65706c;
   font-size: 18rpx;
   line-height: 1.45;
   word-break: break-word;
@@ -986,7 +990,7 @@
 
 .guide-section__title {
   color: #173c3c;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 36rpx;
   font-weight: 700;
 }
@@ -1034,7 +1038,7 @@
   height: 58rpx;
   border-radius: 16rpx;
   color: #a84b2b;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 27rpx;
   background: #f3e8d8;
 }
@@ -1057,7 +1061,7 @@
 
 .prompt-card__description {
   margin-top: 6rpx;
-  color: #7a8782;
+  color: #65706c;
   font-size: 21rpx;
   line-height: 1.45;
   word-break: break-word;
@@ -1119,7 +1123,7 @@
   transform: none;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 375px) {
   .guide-composer__actions {
     align-items: stretch;
     flex-direction: column;

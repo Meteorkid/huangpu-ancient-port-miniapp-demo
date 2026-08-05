@@ -21,7 +21,7 @@ test('缺少英文内容时会回退到中文', () => {
   assert.equal(getLocalized({ zh: '仅有中文' }, 'en'), '仅有中文');
 });
 
-test('首页内容只经由内容服务读取，并包含可替换媒体提示', () => {
+test('首页内容只经由内容服务读取，主图取自已登记的授权资源', () => {
   const home = contentService.getHomeContent('zh', 'study');
 
   assert.equal(home.featured.length, 3);
@@ -29,8 +29,9 @@ test('首页内容只经由内容服务读取，并包含可替换媒体提示',
   assert.equal(home.activeAudience.id, 'study');
   assert.match(home.activeAudience.guidance, /研学/);
   assert.equal(home.hero.brand, '黄埔古港');
-  assert.equal(home.hero.imageUrl, '');
-  assert.match(home.notice, /占位/);
+  // 解析失败时 resolveMediaPath 返回空串，因此这个断言同时守住授权门禁
+  assert.match(home.hero.imageUrl, /^\/assets\/approved\/[a-z0-9-]+\.jpg$/);
+  assert.match(home.notice, /自摄/);
   assert.equal(home.route.durationMinutes, 60);
 });
 
@@ -55,7 +56,8 @@ test('研学页输出受众与任务分层信息', () => {
 
   assert.equal(studyPage.audiences.length, 3);
   assert.equal(studyPage.audiences.find((item) => item.active).id, 'international');
-  assert.equal(studyPage.media.imageUrl, '');
+  assert.match(studyPage.media.imageUrl, /^\/assets\/approved\/[a-z0-9-]+\.jpg$/);
+  assert.match(studyPage.media.caption, /自摄/);
   assert.equal(studyPage.tasks[0].completed, true);
   assert.equal(studyPage.tasks[0].indexLabel, '任务');
   assert.match(studyPage.tasks[0].audience, /留学生/);

@@ -16,7 +16,7 @@
 .story-tabs__item {
   padding: 14rpx 20rpx;
   border-radius: 10rpx 10rpx 0 0;
-  color: #718078;
+  color: #63716a;
   font-size: 25rpx;
   transform: scale(1);
   transition: color 180ms ease, background-color 180ms ease, transform 100ms ease;
@@ -87,7 +87,7 @@
 .story-card__title {
   margin-top: 16rpx;
   color: #173c3c;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 34rpx;
   font-weight: 700;
   line-height: 1.35;
@@ -97,7 +97,7 @@
   display: -webkit-box;
   overflow: hidden;
   margin-top: 12rpx;
-  color: #6d7c77;
+  color: #62706b;
   font-size: 24rpx;
   line-height: 1.6;
   -webkit-box-orient: vertical;
@@ -120,7 +120,7 @@
 }
 
 .story-reading__close {
-  color: #718078;
+  color: #63716a;
   font-size: 22rpx;
   transform: scale(1);
   transition: color 160ms ease, transform 100ms ease;
@@ -135,7 +135,7 @@
   display: block;
   margin-top: 18rpx;
   color: #173c3c;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 38rpx;
   font-weight: 700;
   line-height: 1.3;

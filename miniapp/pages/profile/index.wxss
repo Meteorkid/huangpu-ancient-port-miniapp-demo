@@ -97,7 +97,7 @@
   display: block;
   margin-bottom: 20rpx;
   color: #163d3d;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 36rpx;
   font-weight: 700;
 }
@@ -149,7 +149,7 @@
 
 .completed-item__description {
   margin-top: 6rpx;
-  color: #718078;
+  color: #63716a;
   font-size: 22rpx;
   line-height: 1.45;
 }

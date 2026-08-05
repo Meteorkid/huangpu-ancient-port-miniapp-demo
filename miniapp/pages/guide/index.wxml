@@ -59,7 +59,7 @@
     <view class="guide-composer__actions">
       <text class="guide-composer__privacy">{{labels.composerStatus}}</text>
       <button
-        class="guide-composer__send"
+        class="guide-composer__send {{!canSubmit || guideState === 'loading' ? 'guide-composer__send--disabled' : ''}}"
         disabled="{{!canSubmit || guideState === 'loading'}}"
         aria-label="{{labels.send}}"
         hover-class="guide-composer__send--pressed"

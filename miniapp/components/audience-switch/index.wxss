@@ -64,7 +64,7 @@
 
 .audience-switch__description {
   margin-top: 8rpx;
-  color: #718078;
+  color: #63716a;
   font-size: 19rpx;
   line-height: 1.4;
 }
@@ -78,7 +78,7 @@
   transform: none;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 375px) {
   .audience-switch {
     flex-direction: column;
   }

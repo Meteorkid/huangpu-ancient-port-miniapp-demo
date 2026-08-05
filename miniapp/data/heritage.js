@@ -29,8 +29,12 @@ const heritageItems = [
       zh: '传统村落与海丝文化节点',
       en: 'Traditional village and Maritime Silk Road node'
     },
-    imageAssetId: '',
-    galleryAssetIds: [],
+    imageAssetId: 'huangpu-port-archway-01',
+    galleryAssetIds: ['huangpu-port-archway-02', 'huangpu-village-history-hall-01'],
+    mediaNote: {
+      zh: '“古港遗风”牌坊　项目组自摄',
+      en: '“Legacy of the Ancient Port” archway · photo by the project team'
+    },
     learningTips: [
       {
         zh: '先看水岸，再看村落街巷，理解“港”与“村”如何互相支撑。',
@@ -119,8 +123,12 @@ const heritageItems = [
       zh: '海丝通商展示点',
       en: 'Maritime trade interpretation site'
     },
-    imageAssetId: '',
+    imageAssetId: 'yuehai-customs-gate-01',
     galleryAssetIds: [],
+    mediaNote: {
+      zh: '粤海第一关纪念馆正门与成对石狮　项目组自摄',
+      en: 'Main gate and paired stone lions of the Yuehai First Customs memorial hall · photo by the project team'
+    },
     learningTips: [
       {
         zh: '研学团队可围绕“谁查验、查验什么、如何记录”组织讨论。',
@@ -164,8 +172,12 @@ const heritageItems = [
       zh: '村落格局',
       en: 'Village fabric'
     },
-    imageAssetId: '',
-    galleryAssetIds: [],
+    imageAssetId: 'liang-clan-ancestral-hall-01',
+    galleryAssetIds: ['liang-clan-ancestral-hall-02', 'huangting-liang-hall-01'],
+    mediaNote: {
+      zh: '街巷沿线的梁氏宗祠与晃亭梁公祠　项目组自摄',
+      en: 'The Liang clan ancestral hall and Huangting Liang hall along the lanes · photos by the project team'
+    },
     learningTips: [
       {
         zh: '沿街寻找水岸方向、店铺界面和宗族空间，建立“贸易进入生活”的线索。',
@@ -209,8 +221,12 @@ const heritageItems = [
       zh: '行商与侨乡记忆',
       en: 'Merchant and overseas-Chinese memory'
     },
-    imageAssetId: '',
-    galleryAssetIds: [],
+    imageAssetId: 'zuoyuan-study-hall-01',
+    galleryAssetIds: ['zuoyuan-study-hall-02', 'dieyuan-residence-01'],
+    mediaNote: {
+      zh: '左垣家塾与叠院　项目组自摄',
+      en: 'Zuoyuan study hall and Dieyuan residence · photos by the project team'
+    },
     learningTips: [
       {
         zh: '把建筑看作贸易网络进入家庭、宗族和侨乡关系的线索。',
@@ -260,6 +276,55 @@ const heritageItems = [
     ],
     routeIds: ['trade-route'],
     coordinates: [113.3961, 23.0933]
+  },
+  {
+    id: 'zhushan-feng-hall',
+    category: 'village',
+    tone: 'navy',
+    title: {
+      zh: '主山冯公祠',
+      en: 'Zhushan Feng Ancestral Hall'
+    },
+    summary: {
+      zh: '村内一处冯氏宗族祠堂，门面保留门神彩绘、石檐柱与灰塑屋脊。',
+      en: 'A Feng clan ancestral hall in the village, keeping its painted door gods, stone eaves columns, and decorated roof ridge.'
+    },
+    story: [
+      {
+        zh: '主山冯公祠是黄埔村冯氏宗族的祠堂之一。村中冯、梁等姓的祠堂散布在街巷之间，构成村落公共空间的骨架。',
+        en: 'Zhushan Feng Ancestral Hall is one of several Feng clan halls in Huangpu Village. Halls of the Feng, Liang, and other clans stand along the lanes and form the framework of the village’s public space.'
+      },
+      {
+        zh: '门前对联写着“源自龙城千年远”“派分凤浦一脉长”。“凤浦”是黄埔村的旧称；这副对联是宗族自述源流的说法，宜与其他史料对照阅读，不宜直接当作定论。',
+        en: 'The entrance couplet reads “its source at Longcheng reaches back a thousand years” and “the lineage branching at Fengpu runs long.” Fengpu is an old name for Huangpu Village. The couplet states the clan’s own account of its origins and should be read alongside other sources rather than taken as settled fact.'
+      }
+    ],
+    address: {
+      zh: '黄埔村内，具体位置以现场标识为准',
+      en: 'Within Huangpu Village; refer to on-site signage for the exact location'
+    },
+    heritageLevel: {
+      zh: '村内宗族祠堂（保护级别待现场核实）',
+      en: 'Village clan ancestral hall (protection status to be verified on site)'
+    },
+    imageAssetId: 'zhushan-feng-hall-01',
+    galleryAssetIds: ['zhushan-feng-hall-02'],
+    mediaNote: {
+      zh: '主山冯公祠正门　项目组自摄',
+      en: 'Main gate of Zhushan Feng Ancestral Hall · photo by the project team'
+    },
+    learningTips: [
+      {
+        zh: '对照门神彩绘、石檐柱与屋脊灰塑，比较它与梁氏宗祠在形制上的异同。',
+        en: 'Compare its painted door gods, stone eaves columns, and ridge plasterwork with those of the Liang clan hall.'
+      },
+      {
+        zh: '把门前对联抄下来，讨论宗族如何讲述自己的来历。',
+        en: 'Copy down the entrance couplet and discuss how a clan narrates its own origins.'
+      }
+    ],
+    routeIds: [],
+    coordinates: []
   }
 ];
 

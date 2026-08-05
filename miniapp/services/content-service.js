@@ -284,6 +284,12 @@ const heritageDetailContent = {
     en: 'Start with field landmarks. Location and heading will unlock after on-site validation.'
   },
   openLandmarkGuide: { zh: '打开地标罗盘', en: 'Open landmark compass' },
+  smartGuide: { zh: '智慧导览', en: 'Smart guide' },
+  smartGuideDescription: {
+    zh: '带着当前景点进入审核知识问答，不上传位置坐标。',
+    en: 'Ask source-checked questions with this place as context. No location coordinates are uploaded.'
+  },
+  openSmartGuide: { zh: '向智慧导览提问', en: 'Ask the smart guide' },
   pending: {
     zh: '音频、视频、VR 与地图资料正在整理中。',
     en: 'Audio, video, VR, and map materials are being prepared.'
@@ -830,8 +836,10 @@ function getStudyPage(language = 'zh', completedIds = [], audienceMode = 'visito
       ? 'Short bilingual tasks turn a walk into a small field study.'
       : '把一段步行变成一次轻量、双语的田野探究。',
     media: {
-      imageUrl: '',
-      caption: ''
+      imageUrl: resolveMediaPath('huangpu-village-history-hall-01', 'image'),
+      caption: language === 'en'
+        ? 'Huangpu Village history exhibition hall · photo by the project team'
+        : '黄埔古村人文历史展览馆　项目组自摄'
     },
     sealText: language === 'en' ? 'ST' : '学',
     fieldNoteLabel: language === 'en' ? 'YOUR FIELD NOTES' : '你的田野记录',
@@ -1084,7 +1092,7 @@ function getHomeContent(language = 'zh', audienceMode = 'visitor') {
       subtitle: isEnglish
         ? 'Walk through Ancient Huangpu Port and read the stories of anchorage, trade, and village life.'
         : '走进黄埔古港，从停泊、通商到村落日常，读懂一座海丝古港的故事。',
-      imageUrl: ''
+      imageUrl: resolveMediaPath('huangpu-port-archway-01', 'image')
     },
     audiencePromptTitle: isEnglish ? 'Choose how to explore' : '选择你的游览方式',
     audiencePromptSubtitle: isEnglish
@@ -1125,8 +1133,8 @@ function getHomeContent(language = 'zh', audienceMode = 'visitor') {
     featured: listHeritage({ language, limit: 3 }),
     route: routeService.getRecommendedRoute(audienceMode, language),
     notice: isEnglish
-      ? 'Images and media are being prepared. This demo uses replaceable placeholders.'
-      : '图片与多媒体资料正在整理中，本 Demo 使用可替换占位样式。'
+      ? 'Building photos are shot by the project team. Waterfront and audio material are still being prepared.'
+      : '建筑照片由项目组自摄，水岸与音频资料仍在整理中。'
   };
 }
 

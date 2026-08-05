@@ -22,7 +22,7 @@
 
 .route-timeline__title {
   color: #173c3c;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 31rpx;
   font-weight: 700;
 }

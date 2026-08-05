@@ -35,10 +35,12 @@
   height: 100%;
 }
 
+/* 两层渐变会叠加，左上角有效不透明度约等于 1-(1-a1)(1-a2)。
+   参数按"标题一侧压暗、右侧留出照片"取值，改动前先确认白色标题仍有足够对比度。 */
 .hero__shade {
   background:
-    linear-gradient(180deg, rgba(14, 58, 61, 0.72), rgba(14, 58, 61, 0.34) 42%, rgba(14, 58, 61, 0.9)),
-    linear-gradient(105deg, rgba(14, 58, 61, 0.84), rgba(14, 58, 61, 0.18) 64%);
+    linear-gradient(180deg, rgba(14, 58, 61, 0.52), rgba(14, 58, 61, 0.18) 45%, rgba(14, 58, 61, 0.78)),
+    linear-gradient(105deg, rgba(14, 58, 61, 0.6), rgba(14, 58, 61, 0.05) 68%);
 }
 
 .hero__glow {
@@ -78,7 +80,7 @@
 }
 
 .hero__brand {
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 31rpx;
   font-weight: 700;
   letter-spacing: 2rpx;
@@ -100,7 +102,7 @@
 .hero__title {
   max-width: 570rpx;
   margin-top: 20rpx;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 56rpx;
   font-weight: 700;
   line-height: 1.25;
@@ -174,7 +176,7 @@
   margin-top: 16rpx;
   padding-top: 15rpx;
   border-top: 1rpx solid #ebe8df;
-  color: #687771;
+  color: #62706a;
   font-size: 21rpx;
   line-height: 1.5;
 }

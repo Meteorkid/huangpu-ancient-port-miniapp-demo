@@ -18,14 +18,14 @@
   border: 2rpx solid #a84b2b;
   border-radius: 8rpx;
   color: #a84b2b;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 36rpx;
 }
 
 .empty-state__title {
   margin-top: 20rpx;
   color: #284444;
-  font-family: "Songti SC", STSong, serif;
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", serif;
   font-size: 32rpx;
   font-weight: 700;
 }
