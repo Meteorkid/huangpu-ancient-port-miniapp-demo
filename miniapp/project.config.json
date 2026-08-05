@@ -23,6 +23,14 @@
         "value": "scripts"
       },
       {
+        "type": "folder",
+        "value": "gateway"
+      },
+      {
+        "type": "glob",
+        "value": "assets/approved/models/**"
+      },
+      {
         "type": "file",
         "value": "AGENTS.md"
       }

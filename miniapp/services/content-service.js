@@ -322,8 +322,8 @@ const landmarkGuideContent = {
   modelTitle: { zh: '3D 建筑模型', en: '3D building model' },
   modelPreparing: { zh: '移动模型准备中', en: 'Mobile model in preparation' },
   modelPreparingDescription: {
-    zh: '模型素材尚未完成来源、公开授权、GLB 导出、运行时与真机性能核验，因此当前只提供文字地标，不显示模拟 3D。',
-    en: 'Model provenance, release rights, GLB export, runtime integration, and device performance have not passed review. Only text landmarks are provided. No simulated 3D is shown.'
+    zh: '原创低模已完成授权、来源和本地预算核验；在 CDN 托管、运行时接入与真机性能验收完成前，仍只提供文字地标。',
+    en: 'The original low-poly model has passed rights, provenance, and local budget checks. Text landmarks remain in place until CDN hosting, runtime integration, and device performance validation are complete.'
   },
   modelAccuracy: { zh: '精度说明', en: 'Accuracy statement' },
   modelBudget: { zh: '移动端预算', en: 'Mobile budget' },

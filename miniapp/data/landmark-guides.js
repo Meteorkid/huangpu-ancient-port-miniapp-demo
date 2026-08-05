@@ -11,7 +11,8 @@ const landmarkGuides = [
       verificationStatus: 'sample-unverified'
     },
     release: {
-      fieldValidationStatus: 'pending'
+      fieldValidationStatus: 'pending',
+      validationReportId: ''
     },
     landmarkHint: {
       zh: '从水岸转向村内，寻找写有“粤海第一关”的正门匾额与成对石狮。',

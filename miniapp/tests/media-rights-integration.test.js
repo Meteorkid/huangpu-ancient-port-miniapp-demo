@@ -30,7 +30,7 @@ test('miniapp 目录不包含未登记或未批准公开的媒体文件', () => 
   assert.deepEqual(violations, []);
 });
 
-test('内容只保存资源 ID，现有待审模型在集中登记后仍保持禁用', () => {
+test('内容只保存资源 ID，原创低模通过权利审计但未越过发布门槛', () => {
   heritageItems.forEach((item) => {
     assert.equal(typeof item.imageAssetId, 'string');
     assert.equal(Array.isArray(item.galleryAssetIds), true);
@@ -40,11 +40,14 @@ test('内容只保存资源 ID，现有待审模型在集中登记后仍保持�
 
   assert.equal(new Set(mediaAssets.map((item) => item.id)).size, mediaAssets.length);
   const modelRights = mediaAssets.find((item) => item.id === modelAssets[0].source.resourceId);
-  assert.equal(modelRights.rightsStatus, 'pending-review');
+  assert.equal(modelRights.rightsStatus, 'approved-original');
   assert.equal(mediaAssetService.validateMediaRights(modelRights, {
     expectedType: 'model',
     intendedUse: 'miniapp'
-  }).valid, false);
+  }).valid, true);
+  assert.equal(modelAssets[0].status, 'preparing');
+  assert.equal(modelAssets[0].release.runtimeStatus, 'pending-integration');
+  assert.equal(modelAssets[0].release.deviceValidationStatus, 'pending');
 });
 
 test('运行时代码不硬编码媒体 URL 或静态媒体 src', () => {

@@ -76,17 +76,17 @@ module.exports = [
   createTabbarIcon('tabbar-profile'),
   createTabbarIcon('tabbar-profile-active'),
   {
-    id: 'yuehai-customs-model-master',
+    id: 'yuehai-customs-low-model-01',
     type: 'model',
-    rightsStatus: 'pending-review',
-    creator: '',
-    rightsOwner: '',
-    sourceReferenceIds: [],
-    licenseId: '',
-    proofReference: '',
-    allowedUses: [],
-    attribution: '',
-    reviewedAt: '',
-    pathOrUrl: ''
+    rightsStatus: 'approved-original',
+    creator: '黄埔古港智慧导览项目组',
+    rightsOwner: '黄埔古港智慧导览项目组',
+    sourceReferenceIds: ['yuehai-customs-gate-01'],
+    licenseId: 'license-project-original-2026-yuehai-customs-low-model',
+    proofReference: 'model-provenance/2026-08-05-yuehai-customs-low-model',
+    allowedUses: ['miniapp', 'public-repository'],
+    attribution: '项目组依据自摄粤海第一关正门照片制作的原创简化几何模型',
+    reviewedAt: '2026-08-05',
+    pathOrUrl: '/assets/approved/models/yuehai-customs-low.glb'
   }
 ];

@@ -28,6 +28,8 @@ test('打包规则排除测试、文档与 macOS 元数据', () => {
   assert.equal(ignoredRules.has('folder:tests'), true);
   assert.equal(ignoredRules.has('folder:docs'), true);
   assert.equal(ignoredRules.has('folder:scripts'), true);
+  assert.equal(ignoredRules.has('folder:gateway'), true);
+  assert.equal(ignoredRules.has('glob:assets/approved/models/**'), true);
   assert.equal(ignoredRules.has('file:AGENTS.md'), true);
   cleanPackageArtifacts(projectRoot);
   assert.deepEqual(listAppleMetadataFiles(projectRoot), []);

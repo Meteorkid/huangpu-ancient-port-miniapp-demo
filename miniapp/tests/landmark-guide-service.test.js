@@ -27,16 +27,52 @@ test('只有发布、GCJ-02、现场坐标核验和现场验证全部通过才�
       coordinateSystem: 'gcj02',
       verificationStatus: 'field-verified'
     },
-    release: { fieldValidationStatus: 'passed' }
+    release: {
+      fieldValidationStatus: 'passed',
+      validationReportId: 'yuehai-customs-field-2026-08'
+    }
   };
 
-  assert.equal(landmarkGuideService.isNavigationReady(readyGuide), true);
+  const validReport = {
+    id: 'yuehai-customs-field-2026-08',
+    version: 1,
+    status: 'passed',
+    placeId: 'yuehai-customs',
+    coordinateSystem: 'gcj02',
+    destination: {
+      latitude: source.destination.latitude,
+      longitude: source.destination.longitude
+    },
+    completedAt: '2026-08-05',
+    evidenceReference: 'field-evidence/yuehai-customs-2026-08',
+    reviewerApproved: true,
+    deviceRuns: ['ios', 'android'].map((platform) => ({
+      id: `${platform}-device-1`,
+      platform,
+      scenarios: ['waterfront', 'lane', 'entrance'].map((id) => ({
+        id,
+        locationAccuracyMeters: 18,
+        bearingSectorCorrect: true,
+        textLandmarkReached: true,
+        turnByTurnClaimAbsent: true
+      }))
+    })),
+    fallbackChecks: {
+      permissionDenied: true,
+      permissionRevoked: true,
+      preciseLocationDisabled: true,
+      magneticInterference: true
+    }
+  };
+
+  assert.equal(landmarkGuideService.isNavigationReady(readyGuide, [validReport]), true);
   assert.equal(landmarkGuideService.isNavigationReady({
     ...readyGuide,
     destination: { ...readyGuide.destination, coordinateSystem: 'wgs84' }
-  }), false);
+  }, [validReport]), false);
   assert.equal(landmarkGuideService.isNavigationReady({
     ...readyGuide,
     release: { fieldValidationStatus: 'pending' }
-  }), false);
+  }, [validReport]), false);
+  assert.equal(landmarkGuideService.isNavigationReady(readyGuide, []), false);
 });

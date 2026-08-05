@@ -1,15 +1,23 @@
 const landmarkGuides = require('../data/landmark-guides');
+const fieldValidationReports = require('../data/field-validation-reports');
+const fieldValidationService = require('./field-validation-service');
 const { getLocalized } = require('../utils/i18n');
 
 const ID_PATTERN = /^[a-z0-9-]{1,80}$/;
 
-function isNavigationReady(guide) {
+function isNavigationReady(guide, reports = fieldValidationReports) {
+  const validationReportId = guide && guide.release ? guide.release.validationReportId : '';
+  const report = Array.isArray(reports)
+    ? reports.find((item) => item && item.id === validationReportId)
+    : null;
   return Boolean(
     guide
     && guide.status === 'published'
     && guide.destination.coordinateSystem === 'gcj02'
     && guide.destination.verificationStatus === 'field-verified'
     && guide.release.fieldValidationStatus === 'passed'
+    && report
+    && fieldValidationService.validateFieldReport(report, guide).valid
   );
 }
 

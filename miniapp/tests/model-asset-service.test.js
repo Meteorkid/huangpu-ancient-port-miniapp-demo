@@ -1,8 +1,21 @@
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
 
+const mediaAssets = require('../data/media-assets');
 const modelAssets = require('../data/model-assets');
 const modelAssetService = require('../services/model-asset-service');
+
+function readGlbJson(filePath) {
+  const buffer = fs.readFileSync(filePath);
+  assert.equal(buffer.readUInt32LE(0), 0x46546C67);
+  assert.equal(buffer.readUInt32LE(4), 2);
+  const jsonLength = buffer.readUInt32LE(12);
+  assert.equal(buffer.readUInt32LE(16), 0x4E4F534A);
+  return JSON.parse(buffer.subarray(20, 20 + jsonLength).toString('utf8').trim());
+}
 
 test('粤海第一关模型清单包含双语热点、来源状态和移动端预算', () => {
   assert.equal(modelAssets.length, 1);
@@ -13,9 +26,11 @@ test('粤海第一关模型清单包含双语热点、来源状态和移动端�
   assert.equal(asset.lods.map((lod) => lod.id).join(','), 'low,standard');
   assert.equal(asset.lods[0].maxBytes, 2 * 1024 * 1024);
   assert.equal(asset.lods[1].maxBytes, 5 * 1024 * 1024);
-  assert.equal(asset.source.resourceId, 'yuehai-customs-model-master');
-  assert.equal(asset.source.rightsStatus, 'pending-review');
-  assert.equal(asset.source.provenanceStatus, 'documented');
+  assert.equal(asset.source.resourceId, 'yuehai-customs-low-model-01');
+  assert.equal(asset.source.rightsStatus, 'approved');
+  assert.equal(asset.source.provenanceStatus, 'approved');
+  assert.equal(asset.lods[0].status, 'validated-local');
+  assert.equal(asset.lods[0].byteSize <= asset.lods[0].maxBytes, true);
 
   asset.hotspots.forEach((hotspot) => {
     assert.equal(typeof hotspot.title.zh, 'string');
@@ -25,6 +40,24 @@ test('粤海第一关模型清单包含双语热点、来源状态和移动端�
   });
 });
 
+test('原创 Low GLB 的哈希、预算与六个热点节点可重复审计', () => {
+  const asset = modelAssets[0];
+  const lowLod = asset.lods.find((lod) => lod.id === 'low');
+  const rights = mediaAssets.find((item) => item.id === asset.source.resourceId);
+  const modelPath = path.resolve(__dirname, '..', rights.pathOrUrl.replace(/^\//, ''));
+  const metricsPath = modelPath.replace(/\.glb$/, '.metrics.json');
+  const buffer = fs.readFileSync(modelPath);
+  const metrics = JSON.parse(fs.readFileSync(metricsPath, 'utf8'));
+  const glb = readGlbJson(modelPath);
+  const nodeNames = new Set((glb.nodes || []).map((node) => node.name));
+
+  assert.equal(buffer.length, lowLod.byteSize);
+  assert.equal(crypto.createHash('sha256').update(buffer).digest('hex'), lowLod.sha256);
+  ['byteSize', 'triangleCount', 'drawCallCount', 'materialCount', 'maxTextureDimension', 'sha256']
+    .forEach((key) => assert.equal(metrics[key], lowLod[key]));
+  asset.hotspots.forEach((hotspot) => assert.equal(nodeNames.has(hotspot.nodeName), true));
+});
+
 test('未发布模型只返回诚实降级状态，不暴露可加载 URL', () => {
   const asset = modelAssetService.getAssetForPlace('yuehai-customs', 'en');
 
@@ -32,12 +65,13 @@ test('未发布模型只返回诚实降级状态，不暴露可加载 URL', () =
   assert.equal(asset.modelReady, false);
   assert.equal(asset.activeLod, null);
   assert.equal(asset.blockers.includes('publication-status'), true);
-  assert.equal(asset.blockers.includes('rights-review'), true);
-  assert.equal(asset.blockers.includes('provenance-review'), true);
   assert.equal(asset.blockers.includes('mobile-export'), true);
   assert.equal(asset.blockers.includes('runtime-integration'), true);
   assert.equal(asset.blockers.includes('device-validation'), true);
-  assert.equal(asset.blockers.includes('hotspot-anchors'), true);
+  assert.equal(asset.blockers.includes('rights-review'), false);
+  assert.equal(asset.blockers.includes('resource-rights'), false);
+  assert.equal(asset.blockers.includes('provenance-review'), false);
+  assert.equal(asset.blockers.includes('hotspot-anchors'), false);
   assert.equal(asset.lods.every((lod) => lod.loadable === false), true);
   assert.equal(asset.hotspots[0].title, 'Main plaque');
   assert.equal(modelAssetService.getAssetForPlace('../invalid', 'en'), null);

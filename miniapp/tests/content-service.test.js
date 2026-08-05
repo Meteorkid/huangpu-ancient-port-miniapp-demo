@@ -88,7 +88,7 @@ test('粤海第一关详情和地标页通过内容服务输出完整双语状�
   assert.equal(guidePage.landmarkGuide.navigationReady, false);
   assert.equal(guidePage.model.modelReady, false);
   assert.equal(guidePage.model.hotspots.length, 6);
-  assert.match(guidePage.labels.modelPreparingDescription, /No simulated 3D/);
+  assert.match(guidePage.labels.modelPreparingDescription, /CDN hosting.*runtime integration.*device performance/);
   assert.equal(guidePage.navigation.showDirection, false);
   assert.match(guidePage.navigation.description, /not requested/i);
 
