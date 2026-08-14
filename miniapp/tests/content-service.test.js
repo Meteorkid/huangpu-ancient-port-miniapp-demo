@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const contentService = require('../services/content-service');
+const landmarkPageContentService = require('../services/landmark-page-content-service');
+const storiesContentService = require('../services/stories-content-service');
 const heritageItems = require('../data/heritage');
 const mediaAssets = require('../data/media-assets');
 const { getLocalized } = require('../utils/i18n');
@@ -28,7 +30,8 @@ test('首页内容只经由内容服务读取，主图取自已登记的授权�
   assert.equal(home.audiences.length, 3);
   assert.equal(home.activeAudience.id, 'study');
   assert.match(home.activeAudience.guidance, /研学/);
-  assert.equal(home.hero.brand, '黄埔古港');
+  assert.equal(home.hero.brand, '青砖黛瓦拾旧苔');
+  assert.deepEqual(home.quickActions.map((item) => item.id), ['explore', 'study', 'guide']);
   // 解析失败时 resolveMediaPath 返回空串，因此这个断言同时守住授权门禁
   assert.match(home.hero.imageUrl, /^\/assets\/approved\/[a-z0-9-]+\.jpg$/);
   assert.match(home.notice, /自摄/);
@@ -41,11 +44,11 @@ test('首页按用户模式推荐不同时间路线', () => {
   assert.equal(contentService.getHomeContent('en', 'international').route.durationMinutes, 90);
 });
 
-test('遗产详情保留占位媒体字段与研学提示', () => {
+test('遗产详情对暂无授权图片使用中性说明并保留研学提示', () => {
   const item = contentService.getHeritageById('ancient-wharf', 'en');
 
   assert.equal(item.imageUrl, '');
-  assert.equal(item.imageFallbackText, 'Image pending');
+  assert.equal(item.imageFallbackText, 'No public image');
   assert.equal(item.gallery.length, 0);
   assert.equal(item.mediaNote, '');
   assert.match(item.learningTips[0], /wharf/);
@@ -66,24 +69,24 @@ test('研学页输出受众与任务分层信息', () => {
 test('页面标签和空状态文案由内容服务统一双语输出', () => {
   const explorePage = contentService.getExplorePage('en', 'wharf');
   const detailPage = contentService.getHeritageDetailPage('ancient-wharf', 'en');
-  const storiesPage = contentService.getStoriesPage('story', 'en');
+  const storiesPage = storiesContentService.getStoriesPage('story', 'en');
 
   assert.equal(explorePage.labels.title, 'Explore the Ancient Port');
   assert.equal(explorePage.labels.emptySeal, 'HP');
   assert.equal(explorePage.heritageList.length, 2);
   assert.equal(detailPage.labels.favorite, 'Save');
-  assert.equal(detailPage.landmarkGuideAvailable, false);
+  assert.equal(Object.prototype.hasOwnProperty.call(detailPage, 'landmarkGuideAvailable'), false);
   assert.equal(detailPage.heritage.id, 'ancient-wharf');
   assert.equal(storiesPage.labels.close, 'Close');
   assert.equal(storiesPage.items.length, 2);
 });
 
-test('粤海第一关详情和地标页通过内容服务输出完整双语状态', () => {
+test('未注册地标页使用独立内容服务并保持现场门禁', () => {
   const detailPage = contentService.getHeritageDetailPage('yuehai-customs', 'en');
-  const guidePage = contentService.getLandmarkGuidePage('yuehai-customs', 'en');
+  const guidePage = landmarkPageContentService.getLandmarkGuidePage('yuehai-customs', 'en');
 
-  assert.equal(detailPage.landmarkGuideAvailable, true);
-  assert.equal(detailPage.labels.openLandmarkGuide, 'Open landmark compass');
+  assert.equal(Object.prototype.hasOwnProperty.call(detailPage, 'landmarkGuideAvailable'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(detailPage.labels, 'openLandmarkGuide'), false);
   assert.equal(guidePage.place.title, 'Yuehai First Customs Memorial Hall');
   assert.equal(guidePage.landmarkGuide.navigationReady, false);
   assert.equal(guidePage.model.modelReady, false);
@@ -92,7 +95,7 @@ test('粤海第一关详情和地标页通过内容服务输出完整双语状�
   assert.equal(guidePage.navigation.showDirection, false);
   assert.match(guidePage.navigation.description, /not requested/i);
 
-  const missingPage = contentService.getLandmarkGuidePage('../invalid', 'en');
+  const missingPage = landmarkPageContentService.getLandmarkGuidePage('../invalid', 'en');
   assert.equal(missingPage.place, null);
   assert.equal(missingPage.model, null);
   assert.equal(missingPage.labels.missingTitle, 'Landmark guide unavailable');
@@ -171,9 +174,10 @@ test('智慧导览公开本地知识边界并提供可靠的双语入口', () =>
   assert.equal(page.reviewedQuestions.every((item) => item.id && item.question), true);
   assert.match(page.labels.libraryTitle, /Reviewed question library/i);
   assert.equal(page.maxQuestionLength, 300);
-  assert.match(page.labels.statusDescription, /30 bilingual local knowledge entries/i);
+  assert.match(page.labels.statusDescription, /30 bilingual, locally reviewed knowledge entries/i);
   assert.match(page.labels.statusDescription, /exact reviewed match/i);
-  assert.match(page.labels.composerStatus, /does not automatically add your name, school, precise location, or chat history/i);
+  assert.match(page.labels.composerStatus, /does not upload the question/i);
+  assert.match(page.labels.composerStatus, /name, school, location, or chat history/i);
 });
 
 test('智慧导览知识发现可组合主题与关键词且非法条件安全回退', () => {
@@ -210,7 +214,7 @@ test('路线详情根据进度标记当前、完成与锁定检查点', () => {
   assert.equal(routePage.route.steps[0].reached, true);
   assert.equal(routePage.route.steps[1].current, true);
   assert.equal(routePage.route.steps[2].locked, true);
-  assert.equal(routePage.route.steps[2].landmarkGuideAvailable, true);
+  assert.equal(Object.prototype.hasOwnProperty.call(routePage.route.steps[2], 'landmarkGuideAvailable'), false);
   assert.equal(contentService.getRouteDetailPage('../invalid', 'en').route, null);
 });
 
@@ -236,6 +240,11 @@ test('个人页输出已保存内容并校验用户模式', () => {
   assert.equal(profilePage.labels.audienceTitle, 'My experience mode');
   assert.equal(profilePage.reducedMotion, true);
   assert.equal(profilePage.labels.motionOn, 'Reduced');
+  assert.match(profilePage.labels.privacyIntro, /does not request an account.*precise location/i);
+  assert.match(profilePage.labels.privacyLocalDescription, /stay only on this device/i);
+  assert.match(profilePage.labels.privacyGuideDescription, /processed in memory/i);
+  assert.match(profilePage.labels.privacyClearDescription, /are retained/i);
+  assert.equal(profilePage.labels.clear, 'Clear local activity data');
 });
 
 test('内容服务只解析已批准资源 ID 并忽略数据中的任意媒体 URL', () => {

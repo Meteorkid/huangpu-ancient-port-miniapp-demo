@@ -4,14 +4,12 @@ const tabBarLabels = {
 };
 
 const navigationBarTitles = {
-  home: { zh: '黄埔古港', en: 'Ancient Huangpu Port' },
+  home: { zh: '青砖黛瓦拾旧苔', en: 'Moss Between the Bricks' },
   explore: { zh: '游古港', en: 'Explore' },
   guide: { zh: '智慧导览', en: 'Smart Guide' },
   route: { zh: '路线详情', en: 'Route Details' },
-  landmark: { zh: '地标罗盘', en: 'Landmark Compass' },
   study: { zh: '研学行', en: 'Study Walk' },
   profile: { zh: '我的', en: 'My Notes' },
-  stories: { zh: '故事与活动', en: 'Stories & Events' },
   detail: { zh: '景点详情', en: 'Place Details' }
 };
 

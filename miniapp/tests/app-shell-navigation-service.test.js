@@ -46,6 +46,5 @@ test('导航语言同步页面标题并对非法语言回退中文', () => {
   assert.equal(navigationService.applyNavigationLanguage('en', 'study'), true);
   assert.deepEqual(appliedTitles, [{ title: 'Study Walk' }]);
   assert.equal(navigationService.getNavigationBarTitle('unknown', 'profile'), '我的');
-  assert.equal(navigationService.getNavigationBarTitle('en', 'landmark'), 'Landmark Compass');
-  assert.equal(navigationService.getNavigationBarTitle('en', 'unknown'), 'Ancient Huangpu Port');
+  assert.equal(navigationService.getNavigationBarTitle('en', 'unknown'), 'Moss Between the Bricks');
 });

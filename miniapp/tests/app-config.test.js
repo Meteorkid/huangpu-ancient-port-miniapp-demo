@@ -4,11 +4,14 @@ const path = require('node:path');
 const test = require('node:test');
 
 const appConfig = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'app.json'), 'utf8'));
+const projectConfig = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'project.config.json'), 'utf8'));
 
-test('地标罗盘页面只声明单次定位所需的最小权限', () => {
-  assert.equal(appConfig.pages.includes('pages/landmark-guide/index'), true);
-  assert.deepEqual(appConfig.requiredPrivateInfos, ['getLocation']);
-  assert.equal(typeof appConfig.permission['scope.userLocation'].desc, 'string');
-  assert.equal(appConfig.permission['scope.userLocation'].desc.length <= 30, true);
+test('首发版本不注册未核验页面或声明位置权限', () => {
+  assert.equal(appConfig.pages.includes('pages/landmark-guide/index'), false);
+  assert.equal(appConfig.pages.includes('pages/stories/index'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(appConfig, 'requiredPrivateInfos'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(appConfig, 'permission'), false);
   assert.equal(Object.prototype.hasOwnProperty.call(appConfig, 'requiredBackgroundModes'), false);
+  assert.equal(appConfig.window.navigationBarTitleText, '青砖黛瓦拾旧苔');
+  assert.equal(projectConfig.appid, 'wx1e6ae1175917d34d');
 });

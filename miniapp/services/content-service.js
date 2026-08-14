@@ -1,11 +1,8 @@
 const heritageItems = require('../data/heritage');
 const studyTasks = require('../data/study');
-const stories = require('../data/stories');
 const routeService = require('./route-service');
 const guideGlossaryService = require('./guide-glossary-service');
 const guideKnowledgeDiscoveryService = require('./guide-knowledge-discovery-service');
-const landmarkGuideService = require('./landmark-guide-service');
-const modelAssetService = require('./model-asset-service');
 const mediaAssetService = require('./media-asset-service');
 const guideApiConfig = require('../config/guide-api-config');
 const { getLocalized } = require('../utils/i18n');
@@ -25,7 +22,7 @@ const audienceModes = [
     description: { zh: '快速导览与轻量步行', en: 'Quick orientation and an easy walk' },
     guidance: {
       zh: '已优先展示简明介绍、推荐路线与现场辨认点。',
-      en: 'Concise stories, suggested routes, and field landmarks are prioritised.'
+      en: 'Concise introductions, suggested routes, and field landmarks are prioritised.'
     }
   },
   {
@@ -66,10 +63,10 @@ const explorePageContent = {
   mapFailed: { zh: '地图暂不可用，已切换到列表', en: 'Map unavailable. Showing the list instead.' },
   routeTitle: { zh: '推荐路线', en: 'Suggested route' },
   routeSubtitle: { zh: '按时间选择路线，拒绝定位也能手动完成检查点。', en: 'Choose by time and complete checkpoints manually without location access.' },
-  emptyTitle: { zh: '内容正在整理', en: 'Content is being prepared' },
+  emptyTitle: { zh: '此分类暂无内容', en: 'No content in this category' },
   emptyDescription: {
-    zh: '可尝试切换分类，或稍后再来查看。',
-    en: 'Try another category or return later.'
+    zh: '请选择其他分类继续浏览。',
+    en: 'Choose another category to continue.'
   },
   emptySeal: { zh: '港', en: 'HP' }
 };
@@ -84,8 +81,8 @@ const guidePageContent = {
   statusLabel: { zh: '当前能力', en: 'CURRENT CAPABILITY' },
   statusTitle: { zh: '来源核查问答已可用', en: 'Source-checked answers are ready' },
   statusDescription: {
-    zh: '当前使用 6 条双语本地知识；只有精确命中审核问题才展示答案与全部来源，其他问题会明确说明资料边界。远端 AI 接口默认关闭。',
-    en: 'This version uses six bilingual local knowledge entries. It shows an answer and every source only for an exact reviewed match; other questions receive a clear evidence boundary. The remote AI endpoint is off by default.'
+    zh: '本版使用 30 条双语本地审核知识；只有精确命中审核问题才展示答案与全部来源，其他问题会明确说明资料边界。所有问答均在本机处理，不发送网络请求。',
+    en: 'This release uses 30 bilingual, locally reviewed knowledge entries. It shows an answer and every source only for an exact reviewed match; other questions receive a clear evidence boundary. Every question is handled on this device without a network request.'
   },
   promptTitle: { zh: '你想先了解什么？', en: 'What would you like to explore first?' },
   promptSubtitle: { zh: '问题卡直接检索审核知识；路线与研学卡仍进入对应页面。', en: 'Question cards search reviewed knowledge; route and study cards open their dedicated pages.' },
@@ -115,8 +112,8 @@ const guidePageContent = {
   composerTitle: { zh: '向导览提问', en: 'Ask the guide' },
   composerPlaceholder: { zh: '例如：黄埔古港在哪里？', en: 'For example: Where is Ancient Huangpu Port?' },
   composerStatus: {
-    zh: '只在内存保留本次问答。远端开启时会发送你输入的当前问题与所选点位或路线；小程序不会自动附加姓名、学校、精确位置或历史对话，请勿在问题中填写个人信息。',
-    en: 'This Q&A stays only in memory. When the remote endpoint is enabled, it sends your current question and selected place or route. The app does not automatically add your name, school, precise location, or chat history. Do not enter personal information.'
+    zh: '本版仅在内存处理当前问题，并使用内置审核知识查找答案；不会上传问题，也不会附加姓名、学校、位置或历史对话。请勿输入个人信息。',
+    en: 'This release handles the current question only in memory and searches the built-in reviewed knowledge. It does not upload the question or attach your name, school, location, or chat history. Do not enter personal information.'
   },
   inputAriaLabel: { zh: '输入黄埔古港导览问题', en: 'Enter a question about Ancient Huangpu Port' },
   send: { zh: '查找答案', en: 'Find answer' },
@@ -237,7 +234,6 @@ const routeDetailContent = {
   landmark: { zh: '寻找地标', en: 'FIND THE LANDMARK' },
   arrivalHint: { zh: '到达提示', en: 'ARRIVAL CHECK' },
   openPlace: { zh: '查看点位详情', en: 'Open place details' },
-  openLandmarkGuide: { zh: '打开地标罗盘', en: 'Open landmark compass' },
   smartGuide: { zh: '智慧导览', en: 'Smart guide' },
   smartGuideDescription: {
     zh: '带着当前景点进入审核知识问答，不上传位置坐标。',
@@ -262,7 +258,7 @@ const routeDetailContent = {
   resetFailed: { zh: '暂时无法重置', en: 'Unable to restart right now' },
   resetDone: { zh: '路线已重置', en: 'Route restarted' },
   missingTitle: { zh: '路线暂不可用', en: 'Route unavailable' },
-  missingDescription: { zh: '路线参数可能无效，或内容仍在整理。', en: 'The route may be invalid or its content is still being prepared.' },
+  missingDescription: { zh: '路线参数无效，或未纳入当前版本。', en: 'The route is invalid or is not included in this release.' },
   back: { zh: '返回路线列表', en: 'Back to routes' },
   emptySeal: { zh: '路', en: 'RT' }
 };
@@ -278,12 +274,6 @@ const heritageDetailContent = {
   story: { zh: '读懂这里', en: 'Read the place' },
   learningTips: { zh: '研学提示', en: 'Study prompts' },
   relatedRoute: { zh: '关联路线', en: 'Related route' },
-  landmarkGuide: { zh: '地标罗盘', en: 'Landmark compass' },
-  landmarkGuideDescription: {
-    zh: '先使用文字地标；定位与朝向会在完成现场核验后启用。',
-    en: 'Start with field landmarks. Location and heading will unlock after on-site validation.'
-  },
-  openLandmarkGuide: { zh: '打开地标罗盘', en: 'Open landmark compass' },
   smartGuide: { zh: '智慧导览', en: 'Smart guide' },
   smartGuideDescription: {
     zh: '带着当前景点进入审核知识问答，不上传位置坐标。',
@@ -291,15 +281,15 @@ const heritageDetailContent = {
   },
   openSmartGuide: { zh: '向智慧导览提问', en: 'Ask the smart guide' },
   pending: {
-    zh: '音频、视频、VR 与地图资料正在整理中。',
-    en: 'Audio, video, VR, and map materials are being prepared.'
+    zh: '本页仅展示已完成来源核查并获授权的图文内容。',
+    en: 'This page shows only source-checked text and approved images.'
   },
   favorite: { zh: '收藏', en: 'Save' },
   favorited: { zh: '已收藏', en: 'Saved' },
-  missingTitle: { zh: '内容暂未开放', en: 'This place is not open yet' },
+  missingTitle: { zh: '未找到该点位', en: 'Place not found' },
   missingDescription: {
-    zh: '该点位可能不存在，或资料仍在整理中。',
-    en: 'The requested heritage entry may be missing or is being prepared.'
+    zh: '该点位不存在，或未纳入当前版本。',
+    en: 'The requested place does not exist or is not included in this release.'
   },
   back: { zh: '返回导览', en: 'Back to explore' },
   saveFailed: { zh: '暂时无法保存', en: 'Unable to save right now' },
@@ -427,22 +417,6 @@ const directionContent = {
   'slight-left': { zh: '大致在左前方', en: 'Roughly ahead-left' }
 };
 
-const storiesPageContent = {
-  eyebrow: { zh: '声音与相遇', en: 'VOICES AND GATHERINGS' },
-  title: { zh: '故事与活动', en: 'Stories & Events' },
-  subtitle: {
-    zh: '用于承载已授权口述史、田野笔记与公共活动的信息空间。',
-    en: 'A place for approved oral histories, field notes, and public activities.'
-  },
-  story: { zh: '故事', en: 'Stories' },
-  activity: { zh: '活动', en: 'Events' },
-  read: { zh: '阅读全文', en: 'Read more' },
-  close: { zh: '收起', en: 'Close' },
-  emptyTitle: { zh: '更多内容正在整理', en: 'More content is coming' },
-  emptyDescription: { zh: '欢迎稍后回来查看。', en: 'Please return later.' },
-  emptySeal: { zh: '忆', en: 'ST' }
-};
-
 const profilePageContent = {
   eyebrow: { zh: '你的古港手账', en: 'YOUR PORT NOTEBOOK' },
   title: { zh: '我的', en: 'My Notes' },
@@ -458,7 +432,27 @@ const profilePageContent = {
   motionOff: { zh: '标准', en: 'Standard' },
   favorites: { zh: '我的收藏', en: 'Saved places' },
   tasks: { zh: '已完成任务', en: 'Completed tasks' },
-  clear: { zh: '清除演示数据', en: 'Clear demo data' },
+  privacyTitle: { zh: '隐私与本机数据', en: 'Privacy and local data' },
+  privacyIntro: {
+    zh: '首版不申请账号、手机号、精确位置、通讯录、相机、麦克风或支付信息。',
+    en: 'This first release does not request an account, phone number, precise location, contacts, camera, microphone, or payment information.'
+  },
+  privacyLocalTitle: { zh: '仅保存在本机', en: 'Stored on this device only' },
+  privacyLocalDescription: {
+    zh: '语言、游览方式、动效偏好、收藏、任务状态和路线进度仅保存在当前设备。',
+    en: 'Language, experience mode, motion preference, saved places, task status, and route progress stay only on this device.'
+  },
+  privacyGuideTitle: { zh: '问答不上传', en: 'Questions are not uploaded' },
+  privacyGuideDescription: {
+    zh: '智慧导览只查询小程序内置的审核知识，本次问题仅在内存处理。',
+    en: 'The Smart Guide searches only the built-in reviewed knowledge, and the current question is processed in memory.'
+  },
+  privacyClearTitle: { zh: '你可以随时清除', en: 'You can clear activity data' },
+  privacyClearDescription: {
+    zh: '清除操作会删除收藏、任务状态和路线进度；语言、游览方式和动效偏好会保留。',
+    en: 'Clearing removes saved places, task status, and route progress. Language, experience mode, and motion preference are retained.'
+  },
+  clear: { zh: '清除本机活动数据', en: 'Clear local activity data' },
   noFavoritesTitle: { zh: '还没有收藏点位', en: 'No saved places yet' },
   noFavoritesDescription: {
     zh: '进入任意遗产详情页，点击“收藏”即可保存。',
@@ -471,10 +465,10 @@ const profilePageContent = {
     en: 'Complete a task on the Study page to collect it here.'
   },
   study: { zh: '开始研学', en: 'Start a study walk' },
-  clearTitle: { zh: '清除演示数据？', en: 'Clear demo data?' },
+  clearTitle: { zh: '清除本机活动数据？', en: 'Clear local activity data?' },
   clearContent: {
-    zh: '当前设备中的收藏点位、已完成任务和路线进度将被清除。',
-    en: 'Saved places, completed tasks, and route progress on this device will be removed.'
+    zh: '收藏点位、已完成任务和路线进度将被清除；语言、游览方式和动效偏好会保留。',
+    en: 'Saved places, completed tasks, and route progress will be removed. Language, experience mode, and motion preference will be retained.'
   },
   clearConfirm: { zh: '确认', en: 'Yes' },
   cancel: { zh: '取消', en: 'No' },
@@ -692,7 +686,7 @@ function localizeHeritage(item, language) {
     heritageLevel: getLocalized(item.heritageLevel, language),
     imageUrl: resolveMediaPath(item.imageAssetId, 'image'),
     gallery: resolveGallery(item.galleryAssetIds),
-    imageFallbackText: language === 'en' ? 'Image pending' : '图片待补充',
+    imageFallbackText: language === 'en' ? 'No public image' : '暂无可公开图片',
     mediaNote: getLocalized(item.mediaNote, language),
     learningTips: localizeList(item.learningTips, language),
     routeIds: item.routeIds || [],
@@ -776,17 +770,6 @@ function localizeTask(task, language, completedIds) {
     statusText: completed
       ? (language === 'en' ? 'Completed' : '已完成')
       : (language === 'en' ? 'Mark complete' : '标记完成')
-  };
-}
-
-function localizeStory(item, language) {
-  return {
-    id: item.id,
-    type: item.type,
-    title: getLocalized(item.title, language),
-    summary: getLocalized(item.summary, language),
-    body: getLocalized(item.body, language),
-    tag: getLocalized(item.tag, language)
   };
 }
 
@@ -874,12 +857,6 @@ function getStudyPage(language = 'zh', completedIds = [], audienceMode = 'visito
   };
 }
 
-function listStories(type, language = 'zh') {
-  return stories
-    .filter((item) => !type || item.type === type)
-    .map((item) => localizeStory(item, language));
-}
-
 function getFavorites(ids, language = 'zh') {
   return ids
     .map((id) => getHeritageById(id, language))
@@ -908,38 +885,12 @@ function getHeritageDetailPage(id, language = 'zh') {
   return {
     heritage,
     routes: heritage ? getRoutesByHeritageId(id, language) : [],
-    landmarkGuideAvailable: heritage ? landmarkGuideService.hasGuideForPlace(id) : false,
     labels: localizeFields(heritageDetailContent, language)
   };
 }
 
-function getLandmarkGuidePage(id, language = 'zh') {
-  const safeLanguage = language === 'en' ? 'en' : 'zh';
-  const heritage = getHeritageById(id, safeLanguage);
-  const landmarkGuide = landmarkGuideService.getGuideForPlace(id, safeLanguage);
-  const model = modelAssetService.getAssetForPlace(id, safeLanguage);
-
-  return {
-    place: heritage ? {
-      id: heritage.id,
-      title: heritage.title,
-      summary: heritage.summary
-    } : null,
-    landmarkGuide,
-    model,
-    destination: landmarkGuide ? { ...landmarkGuide.destination } : null,
-    labels: localizeFields(landmarkGuideContent, safeLanguage),
-    navigation: getLandmarkNavigationView({
-      phase: landmarkGuide && landmarkGuide.navigationReady ? 'idle' : 'blocked'
-    }, safeLanguage)
-  };
-}
-
-function getStoriesPage(type, language = 'zh') {
-  return {
-    items: listStories(type, language),
-    labels: localizeFields(storiesPageContent, language)
-  };
+function getLandmarkGuideLabels(language = 'zh') {
+  return localizeFields(landmarkGuideContent, language === 'en' ? 'en' : 'zh');
 }
 
 function getProfilePage(language = 'zh', options = {}) {
@@ -1001,8 +952,8 @@ function getGuidePage(language = 'zh', audienceMode = 'visitor') {
   const reviewedQuestionCount = knowledgeDiscovery.reviewedQuestions.length;
   const labels = localizeFields(guidePageContent, safeLanguage);
   labels.statusDescription = safeLanguage === 'en'
-    ? `This version uses ${reviewedQuestionCount} bilingual local knowledge entries. It shows an answer and every source only for an exact reviewed match; other questions receive a clear evidence boundary. The remote AI endpoint is off by default.`
-    : `当前使用 ${reviewedQuestionCount} 条双语本地知识；只有精确命中审核问题才展示答案与全部来源，其他问题会明确说明资料边界。远端 AI 接口默认关闭。`;
+    ? `This release uses ${reviewedQuestionCount} bilingual, locally reviewed knowledge entries. It shows an answer and every source only for an exact reviewed match; other questions receive a clear evidence boundary. Every question is handled on this device without a network request.`
+    : `本版使用 ${reviewedQuestionCount} 条双语本地审核知识；只有精确命中审核问题才展示答案与全部来源，其他问题会明确说明资料边界。所有问答均在本机处理，不发送网络请求。`;
   const glossary = guideGlossaryService.listPublishedTerms(safeLanguage).map((term) => ({
     ...term,
     sourceCountLabel: safeLanguage === 'en'
@@ -1055,7 +1006,6 @@ function getRouteDetailPage(routeId, language = 'zh', progress = null) {
     const current = safeProgress.nextCheckpointId === step.id;
     return {
       ...step,
-      landmarkGuideAvailable: landmarkGuideService.hasGuideForPlace(step.heritageId),
       reached,
       current,
       locked: !reached && !current,
@@ -1086,7 +1036,7 @@ function getHomeContent(language = 'zh', audienceMode = 'visitor') {
 
   return {
     hero: {
-      brand: isEnglish ? 'Ancient Huangpu Port' : '黄埔古港',
+      brand: isEnglish ? 'Moss Between the Bricks' : '青砖黛瓦拾旧苔',
       eyebrow: isEnglish ? 'MARITIME SILK ROAD · GUANGZHOU' : '海上丝绸之路 · 广州',
       title: isEnglish ? 'A port village where the world once arrived' : '世界曾在这里靠岸',
       subtitle: isEnglish
@@ -1119,12 +1069,6 @@ function getHomeContent(language = 'zh', audienceMode = 'visitor') {
         description: isEnglish ? 'Trusted local questions' : '可信本地问答入口',
         symbol: '✦'
       },
-      {
-        id: 'stories',
-        label: isEnglish ? 'Stories & events' : '故事与活动',
-        description: isEnglish ? 'Voices from the village' : '聆听古港记忆',
-        symbol: '◇'
-      }
     ],
     featuredTitle: isEnglish ? 'Start with these places' : '从这些地方开始',
     featuredSubtitle: isEnglish ? 'A shared route for visitors and learners' : '适合游客与研学团队的共同起点',
@@ -1133,8 +1077,8 @@ function getHomeContent(language = 'zh', audienceMode = 'visitor') {
     featured: listHeritage({ language, limit: 3 }),
     route: routeService.getRecommendedRoute(audienceMode, language),
     notice: isEnglish
-      ? 'Building photos are shot by the project team. Waterfront and audio material are still being prepared.'
-      : '建筑照片由项目组自摄，水岸与音频资料仍在整理中。'
+      ? 'Displayed photos are shot by the project team. Text uses source-checked project materials.'
+      : '展示照片由项目组自摄，文字内容依据项目已核查资料整理。'
   };
 }
 
@@ -1145,7 +1089,7 @@ module.exports = {
   getFavorites,
   getHeritageById,
   getHeritageDetailPage,
-  getLandmarkGuidePage,
+  getLandmarkGuideLabels,
   getLandmarkNavigationView,
   getHomeContent,
   getGuideKnowledgeDiscovery,
@@ -1155,9 +1099,7 @@ module.exports = {
   getRouteDetailPage,
   getRoutesByHeritageId,
   getStudyPage,
-  getStoriesPage,
   listHeritage,
   listRoutes,
-  listStories,
   listStudyTasks
 };

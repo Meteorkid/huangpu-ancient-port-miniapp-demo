@@ -8,7 +8,7 @@ App({
   },
 
   globalData: {
-    appName: '黄埔古港',
+    appName: '青砖黛瓦拾旧苔',
     language: 'zh',
     audienceMode: 'visitor',
     reducedMotion: false,

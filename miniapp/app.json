@@ -3,28 +3,18 @@
     "pages/home/index",
     "pages/explore/index",
     "pages/guide/index",
-    "pages/landmark-guide/index",
     "pages/route-detail/index",
     "pages/heritage-detail/index",
     "pages/study/index",
-    "pages/stories/index",
     "pages/profile/index"
   ],
   "window": {
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "黄埔古港",
+    "navigationBarTitleText": "青砖黛瓦拾旧苔",
     "navigationBarBackgroundColor": "#0E3A3D",
     "backgroundColor": "#F7F3EA",
     "backgroundTextStyle": "dark"
   },
-  "permission": {
-    "scope.userLocation": {
-      "desc": "用于主动导航时估算地标方向"
-    }
-  },
-  "requiredPrivateInfos": [
-    "getLocation"
-  ],
   "tabBar": {
     "color": "#6C6F67",
     "selectedColor": "#A84B2B",

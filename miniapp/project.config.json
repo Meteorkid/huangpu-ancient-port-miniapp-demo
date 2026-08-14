@@ -1,5 +1,5 @@
 {
-  "description": "黄埔古港双语文化展示与研学 Demo",
+  "description": "青砖黛瓦拾旧苔双语文化导览与研学小程序",
   "packOptions": {
     "ignore": [
       {
@@ -31,6 +31,58 @@
         "value": "assets/approved/models/**"
       },
       {
+        "type": "folder",
+        "value": "pages/landmark-guide"
+      },
+      {
+        "type": "folder",
+        "value": "pages/stories"
+      },
+      {
+        "type": "file",
+        "value": "data/field-validation-reports.js"
+      },
+      {
+        "type": "file",
+        "value": "data/landmark-guides.js"
+      },
+      {
+        "type": "file",
+        "value": "data/model-assets.js"
+      },
+      {
+        "type": "file",
+        "value": "data/stories.js"
+      },
+      {
+        "type": "file",
+        "value": "services/field-validation-service.js"
+      },
+      {
+        "type": "file",
+        "value": "services/landmark-guide-service.js"
+      },
+      {
+        "type": "file",
+        "value": "services/landmark-navigation-service.js"
+      },
+      {
+        "type": "file",
+        "value": "services/landmark-page-content-service.js"
+      },
+      {
+        "type": "file",
+        "value": "services/model-asset-service.js"
+      },
+      {
+        "type": "file",
+        "value": "services/stories-content-service.js"
+      },
+      {
+        "type": "file",
+        "value": "services/wechat-navigation-sensor-service.js"
+      },
+      {
         "type": "file",
         "value": "AGENTS.md"
       }
@@ -51,7 +103,7 @@
     "ignoreUploadUnusedFiles": true,
     "compileWorklet": false,
     "uglifyFileName": false,
-    "uploadWithSourceMap": true,
+    "uploadWithSourceMap": false,
     "packNpmManually": false,
     "packNpmRelationList": [],
     "minifyWXSS": true,
@@ -71,7 +123,7 @@
   "compileType": "miniprogram",
   "libVersion": "3.15.2",
   "appid": "wx1e6ae1175917d34d",
-  "projectname": "huangpu-ancient-port-demo",
+  "projectname": "gugang-xinyun-culture-guide",
   "miniprogramRoot": "./",
   "simulatorPluginLibVersion": {},
   "editorSetting": {}

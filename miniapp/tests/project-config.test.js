@@ -19,6 +19,9 @@ function listAppleMetadataFiles(directory) {
 
 test('正式配置开启请求域名与 TLS 校验', () => {
   assert.equal(projectConfig.setting.urlCheck, true);
+  assert.equal(projectConfig.setting.uploadWithSourceMap, false);
+  assert.equal(projectConfig.description, '青砖黛瓦拾旧苔双语文化导览与研学小程序');
+  assert.equal(projectConfig.projectname.includes('demo'), false);
 });
 
 test('打包规则排除测试、文档与 macOS 元数据', () => {
