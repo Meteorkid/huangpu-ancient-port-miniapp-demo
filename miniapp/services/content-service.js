@@ -452,6 +452,10 @@ const profilePageContent = {
     zh: '清除操作会删除收藏、任务状态和路线进度；语言、游览方式和动效偏好会保留。',
     en: 'Clearing removes saved places, task status, and route progress. Language, experience mode, and motion preference are retained.'
   },
+  icpTitle: { zh: '备案信息', en: 'ICP Filing' },
+  icpNumber: { zh: '备案号：待备案通过后更新', en: 'ICP number: pending filing approval' },
+  icpLink: { zh: '备案查询：beian.miit.gov.cn', en: 'Filing lookup: beian.miit.gov.cn' },
+  icpCopied: { zh: '备案查询链接已复制', en: 'Filing lookup link copied' },
   clear: { zh: '清除本机活动数据', en: 'Clear local activity data' },
   noFavoritesTitle: { zh: '还没有收藏点位', en: 'No saved places yet' },
   noFavoritesDescription: {

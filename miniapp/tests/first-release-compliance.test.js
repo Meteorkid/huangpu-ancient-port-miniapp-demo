@@ -171,3 +171,13 @@ test('隐私说明准确覆盖本机存储、问答处理和清除边界', () =>
   assert.match(english.privacyIntro, /does not request.*precise location/i);
   assert.match(english.privacyClearDescription, /are retained/i);
 });
+
+test('备案信息在个人页展示并指向工信部备案查询', () => {
+  const chinese = contentService.getProfilePage('zh').labels;
+  const english = contentService.getProfilePage('en').labels;
+
+  assert.match(chinese.icpNumber, /备案号/);
+  assert.match(chinese.icpLink, /beian\.miit\.gov\.cn/);
+  assert.match(english.icpNumber, /ICP number/i);
+  assert.match(english.icpLink, /beian\.miit\.gov\.cn/);
+});

@@ -98,5 +98,14 @@ Page({
         });
       }
     });
+  },
+
+  copyIcpLink() {
+    wx.setClipboardData({
+      data: 'https://beian.miit.gov.cn',
+      success: () => {
+        wx.showToast({ title: this.data.labels.icpCopied, icon: 'none' });
+      }
+    });
   }
 });

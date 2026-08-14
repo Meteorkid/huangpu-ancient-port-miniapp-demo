@@ -87,5 +87,10 @@
     />
   </view>
 
+  <view class="icp-section">
+    <text class="icp-section__number">{{labels.icpNumber}}</text>
+    <text class="icp-section__link" bindtap="copyIcpLink">{{labels.icpLink}}</text>
+  </view>
+
   <button class="clear-button" hover-class="clear-button--pressed" hover-stay-time="80" bindtap="clearDemoState">{{labels.clear}}</button>
 </view>

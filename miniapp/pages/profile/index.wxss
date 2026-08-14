@@ -247,3 +247,25 @@
   background: #fbece3;
   transform: scale(0.985);
 }
+
+.icp-section {
+  margin-top: 36rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid rgba(38, 96, 82, 0.14);
+  text-align: center;
+}
+
+.icp-section__number {
+  display: block;
+  color: #7a8b83;
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.icp-section__link {
+  display: block;
+  margin-top: 6rpx;
+  color: #486f5a;
+  font-size: 21rpx;
+  text-decoration: underline;
+}
