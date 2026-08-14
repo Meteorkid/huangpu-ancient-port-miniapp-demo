@@ -32,6 +32,28 @@
     >{{reducedMotion ? labels.motionOn : labels.motionOff}}</button>
   </view>
 
+  <view class="privacy-section">
+    <view class="privacy-section__head">
+      <text class="privacy-section__mark">◎</text>
+      <text class="privacy-section__title">{{labels.privacyTitle}}</text>
+    </view>
+    <text class="privacy-section__intro">{{labels.privacyIntro}}</text>
+    <view class="privacy-list">
+      <view class="privacy-item">
+        <text class="privacy-item__title">{{labels.privacyLocalTitle}}</text>
+        <text class="privacy-item__description">{{labels.privacyLocalDescription}}</text>
+      </view>
+      <view class="privacy-item">
+        <text class="privacy-item__title">{{labels.privacyGuideTitle}}</text>
+        <text class="privacy-item__description">{{labels.privacyGuideDescription}}</text>
+      </view>
+      <view class="privacy-item">
+        <text class="privacy-item__title">{{labels.privacyClearTitle}}</text>
+        <text class="privacy-item__description">{{labels.privacyClearDescription}}</text>
+      </view>
+    </view>
+  </view>
+
   <view class="profile-section">
     <text class="profile-section__title">{{labels.favorites}}</text>
     <view wx:if="{{favoriteItems.length}}" class="profile-heritage-list">

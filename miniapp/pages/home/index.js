@@ -74,8 +74,7 @@ Page({
     const destinations = {
       explore: () => wx.switchTab({ url: '/pages/explore/index' }),
       guide: () => wx.switchTab({ url: '/pages/guide/index' }),
-      study: () => wx.switchTab({ url: '/pages/study/index' }),
-      stories: () => wx.navigateTo({ url: '/pages/stories/index' })
+      study: () => wx.switchTab({ url: '/pages/study/index' })
     };
 
     if (destinations[action]) {

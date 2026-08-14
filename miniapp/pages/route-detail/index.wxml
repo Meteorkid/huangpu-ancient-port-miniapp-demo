@@ -85,13 +85,6 @@
 
           <view class="checkpoint__actions">
             <button
-              wx:if="{{item.current && item.landmarkGuideAvailable}}"
-              class="checkpoint__compass"
-              data-id="{{item.id}}"
-              hover-class="checkpoint__compass--pressed"
-              bindtap="openLandmarkGuide"
-            >{{labels.openLandmarkGuide}}</button>
-            <button
               class="checkpoint__place"
               data-heritage-id="{{item.heritageId}}"
               hover-class="checkpoint__place--pressed"

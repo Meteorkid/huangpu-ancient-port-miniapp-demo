@@ -14,6 +14,7 @@ test('文字地标配置独立于模型资产并完整提供双语内容', () =>
   assert.equal(guide.destination.navigationReady, false);
   assert.match(guide.landmarkHint, /plaque/);
   assert.match(guide.arrivalHint, /Confirm arrival manually/);
+  assert.equal(landmarkGuideService.hasGuideForPlace('yuehai-customs'), false);
   assert.equal(landmarkGuideService.getGuideForPlace('../invalid', 'en'), null);
 });
 

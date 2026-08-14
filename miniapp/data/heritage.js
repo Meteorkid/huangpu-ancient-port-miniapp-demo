@@ -209,8 +209,8 @@ const heritageItems = [
         en: 'Merchant-related buildings in Huangpu connect trade institutions with private life. They show that the port’s influence reached beyond the waterfront into homes and clan spaces.'
       },
       {
-        zh: '示例内容仅用于导览叙事，具体开放情况与建筑信息应以现场公示为准。',
-        en: 'This sample is for interpretation only. Opening status and building information should follow on-site notices.'
+        zh: '相关建筑的具体开放情况与建筑信息以现场公示为准。',
+        en: 'Refer to on-site notices for current access and building information.'
       }
     ],
     address: {
@@ -263,8 +263,8 @@ const heritageItems = [
       en: 'Near Leshanli, Huangpu Village'
     },
     heritageLevel: {
-      zh: '广州市文物保护单位（示例资料）',
-      en: 'Guangzhou cultural relic protection unit (sample data)'
+      zh: '历史建筑（保护信息以现场公示为准）',
+      en: 'Historic building (refer to on-site notices for protection information)'
     },
     imageAssetId: '',
     galleryAssetIds: [],
@@ -304,8 +304,8 @@ const heritageItems = [
       en: 'Within Huangpu Village; refer to on-site signage for the exact location'
     },
     heritageLevel: {
-      zh: '村内宗族祠堂（保护级别待现场核实）',
-      en: 'Village clan ancestral hall (protection status to be verified on site)'
+      zh: '村内宗族祠堂（保护信息以现场公示为准）',
+      en: 'Village clan ancestral hall (refer to on-site notices for protection information)'
     },
     imageAssetId: 'zhushan-feng-hall-01',
     galleryAssetIds: ['zhushan-feng-hall-02'],

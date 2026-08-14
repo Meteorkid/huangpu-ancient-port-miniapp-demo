@@ -1,4 +1,4 @@
-const contentService = require('../../services/content-service');
+const landmarkPageContentService = require('../../services/landmark-page-content-service');
 const landmarkNavigationService = require('../../services/landmark-navigation-service');
 const localStateService = require('../../services/local-state-service');
 const navigationService = require('../../services/app-shell-navigation-service');
@@ -109,11 +109,11 @@ Page({
 
   renderPage() {
     const { placeId, language, phase } = this.data;
-    const page = contentService.getLandmarkGuidePage(placeId, language);
+    const page = landmarkPageContentService.getLandmarkGuidePage(placeId, language);
     const effectivePhase = page.destination && page.destination.navigationReady
       ? (phase === 'blocked' ? 'idle' : phase)
       : 'blocked';
-    const navigation = contentService.getLandmarkNavigationView({
+    const navigation = landmarkPageContentService.getLandmarkNavigationView({
       phase: effectivePhase,
       guidance: this.guidance,
       errorCode: this.errorCode
@@ -130,7 +130,7 @@ Page({
 
   syncNavigation(phase, errorCode = '') {
     this.errorCode = errorCode;
-    const navigation = contentService.getLandmarkNavigationView({
+    const navigation = landmarkPageContentService.getLandmarkNavigationView({
       phase,
       guidance: this.guidance,
       errorCode

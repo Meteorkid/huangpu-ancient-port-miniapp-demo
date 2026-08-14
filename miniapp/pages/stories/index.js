@@ -1,4 +1,4 @@
-const contentService = require('../../services/content-service');
+const storiesContentService = require('../../services/stories-content-service');
 const localStateService = require('../../services/local-state-service');
 const navigationService = require('../../services/app-shell-navigation-service');
 
@@ -52,7 +52,7 @@ Page({
   },
 
   renderPage() {
-    this.setData(contentService.getStoriesPage(this.data.activeType, this.data.language));
+    this.setData(storiesContentService.getStoriesPage(this.data.activeType, this.data.language));
   },
 
   openItem(event) {

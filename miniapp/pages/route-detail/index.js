@@ -98,20 +98,6 @@ Page({
     }
   },
 
-  openLandmarkGuide(event) {
-    const checkpointId = event.currentTarget.dataset.id;
-    const checkpoint = this.data.route
-      ? this.data.route.steps.find((item) => item.id === checkpointId)
-      : null;
-    if (!checkpoint || !checkpoint.current || !checkpoint.landmarkGuideAvailable) {
-      return;
-    }
-
-    wx.navigateTo({
-      url: `/pages/landmark-guide/index?placeId=${encodeURIComponent(checkpoint.heritageId)}&routeId=${encodeURIComponent(this.data.routeId)}&checkpointId=${encodeURIComponent(checkpoint.id)}`
-    });
-  },
-
   resetProgress() {
     const { labels, routeId } = this.data;
     wx.showModal({

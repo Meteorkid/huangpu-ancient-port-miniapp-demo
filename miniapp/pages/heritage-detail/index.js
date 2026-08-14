@@ -26,7 +26,6 @@ Page({
     heritage: null,
     galleryUrls: [],
     routes: [],
-    landmarkGuideAvailable: false,
     isFavorite: false,
     labels: {}
   },
@@ -124,15 +123,6 @@ Page({
     if (this.data.routes.some((item) => item.id === routeId)) {
       wx.navigateTo({ url: `/pages/route-detail/index?id=${routeId}` });
     }
-  },
-
-  openLandmarkGuide() {
-    if (!this.data.landmarkGuideAvailable || !this.data.heritage) {
-      return;
-    }
-    wx.navigateTo({
-      url: `/pages/landmark-guide/index?placeId=${encodeURIComponent(this.data.heritageId)}`
-    });
   },
 
   openSmartGuide() {

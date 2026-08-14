@@ -48,7 +48,8 @@ function getGuideForPlace(placeId, language = 'zh') {
 }
 
 function hasGuideForPlace(placeId) {
-  return Boolean(getGuideForPlace(placeId));
+  const guide = getGuideForPlace(placeId);
+  return Boolean(guide && guide.navigationReady);
 }
 
 module.exports = {
